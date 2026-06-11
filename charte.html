@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESG — Charte graphique</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #2d1748;
+      --orange: #e8631c;
+      --gold: #c9a020;
+      --bg: #f5f6f8;
+      --white: #fff;
+      --border: #dde0e7;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+    }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+
+    nav {
+      background: var(--navy);
+      padding: 0 40px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { font-size: 20px; font-weight: 800; color: white; letter-spacing: 2px; }
+    .logo sup { font-size: 10px; color: var(--gold); }
+    .nav-links { display: flex; gap: 8px; }
+    .nav-link {
+      font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.55);
+      text-decoration: none; padding: 6px 14px; border-radius: 6px; transition: all .15s;
+    }
+    .nav-link:hover { color: white; background: rgba(255,255,255,.08); }
+    .nav-link.active { color: white; background: rgba(232,99,28,.2); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy), #3d2260);
+      padding: 48px 40px;
+      color: white;
+    }
+    .hero-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--orange); margin-bottom: 10px; }
+    .hero h1 { font-size: 30px; font-weight: 900; margin-bottom: 8px; }
+    .hero p { font-size: 15px; color: rgba(255,255,255,.65); max-width: 480px; }
+
+    .main { max-width: 960px; margin: 0 auto; padding: 48px 32px 80px; }
+
+    section { margin-bottom: 56px; }
+    .section-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.2px; color: var(--muted); margin-bottom: 20px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    h2 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .section-desc { font-size: 14px; color: var(--muted); margin-bottom: 24px; line-height: 1.6; }
+
+    /* ── COLORS ── */
+    .colors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+    .color-card {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--white);
+    }
+    .color-swatch { height: 80px; }
+    .color-info { padding: 12px 14px; }
+    .color-name { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+    .color-hex { font-size: 12px; color: var(--muted); font-family: monospace; margin-bottom: 6px; }
+    .color-usage { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+    /* ── TYPOGRAPHY ── */
+    .typo-samples { display: flex; flex-direction: column; gap: 20px; }
+    .typo-row {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+    }
+    .typo-meta { min-width: 140px; flex-shrink: 0; }
+    .typo-meta .role { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); }
+    .typo-meta .spec { font-size: 11px; color: var(--muted); margin-top: 4px; font-family: monospace; }
+    .typo-preview { flex: 1; }
+
+    /* ── BUTTONS ── */
+    .btn-showcase {
+      display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 24px;
+    }
+    .btn-showcase.dark { background: var(--navy); }
+    .btn-group { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .btn-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .6px; }
+    .btn-label-white { font-size: 11px; color: rgba(255,255,255,.4); font-weight: 600; text-transform: uppercase; letter-spacing: .6px; }
+
+    .btn-primary-demo {
+      background: var(--orange); color: white; border: none;
+      padding: 12px 28px; border-radius: 30px;
+      font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+      cursor: pointer;
+    }
+    .btn-secondary-demo {
+      background: transparent; color: var(--navy); border: 2px solid var(--navy);
+      padding: 10px 24px; border-radius: 8px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .btn-nav-demo {
+      background: var(--orange); color: white; border: none;
+      padding: 7px 18px; border-radius: 20px;
+      font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; cursor: pointer;
+    }
+    .btn-ghost-demo {
+      background: transparent; color: rgba(255,255,255,.65); border: 1px solid rgba(255,255,255,.25);
+      padding: 7px 16px; border-radius: 6px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn-specs-demo {
+      background: transparent; color: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.2);
+      padding: 5px 12px; border-radius: 6px;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+
+    /* ── COMPONENTS ── */
+    .components-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .component-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+    }
+    .component-label {
+      background: #f9f9fb; border-bottom: 1px solid var(--border);
+      padding: 10px 16px; font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .6px; color: var(--muted);
+    }
+    .component-preview { padding: 20px; }
+
+    /* Badge examples */
+    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+    .badge-started  { background: #e0e7ff; color: #3730a3; }
+    .badge-incomplete{ background: #fee2e2; color: #dc2626; }
+    .badge-review   { background: #fef3c7; color: #92400e; }
+    .badge-interview{ background: #f0fdf4; color: #14532d; }
+    .badge-admitted { background: #dcfce7; color: #14532d; border: 1px solid #bbf7d0; }
+    .badge-rejected { background: #f3f4f6; color: #374151; }
+
+    /* Input */
+    .input-demo { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 14px; color: var(--text); outline: none; }
+    .input-demo:focus { border-color: var(--navy); }
+    .input-label { font-size: 13px; font-weight: 600; margin-bottom: 6px; display: block; }
+
+    /* Stepper */
+    .stepper-demo { display: flex; align-items: center; gap: 0; }
+    .step-c { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+    .step-done { background: #16a34a; color: white; }
+    .step-active { background: var(--orange); color: white; }
+    .step-todo { background: white; border: 2px solid var(--border); color: var(--muted); }
+    .step-line-d { flex: 1; height: 2px; min-width: 24px; }
+    .step-line-done { background: #16a34a; }
+    .step-line-todo { background: var(--border); }
+
+    /* Side card header */
+    .side-header-demo {
+      background: var(--navy);
+      border-left: 4px solid var(--orange);
+      padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-radius: 4px;
+    }
+    .side-header-demo span { color: white; font-size: 13px; font-weight: 700; }
+    .side-header-demo button {
+      background: transparent; border: 1px solid rgba(255,255,255,.3);
+      color: white; font-size: 11px; padding: 3px 10px; border-radius: 4px; cursor: pointer;
+    }
+
+    /* Toast */
+    .toast-demo {
+      background: var(--navy); color: white;
+      padding: 12px 20px; border-radius: 8px;
+      font-size: 13px; font-weight: 600;
+      box-shadow: 0 4px 16px rgba(0,0,0,.15);
+      display: inline-block;
+    }
+
+    /* ── DO/DON'T ── */
+    .rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .rule-card { border-radius: 10px; border: 1px solid var(--border); overflow: hidden; }
+    .rule-header { padding: 10px 16px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; }
+    .rule-do .rule-header { background: #dcfce7; color: #14532d; }
+    .rule-dont .rule-header { background: #fee2e2; color: #dc2626; }
+    .rule-body { padding: 14px 16px; background: white; }
+    .rule-body ul { list-style: none; padding: 0; }
+    .rule-body li { font-size: 13px; line-height: 1.6; padding: 3px 0; color: var(--text); }
+    .rule-body li::before { margin-right: 8px; }
+    .rule-do .rule-body li::before { content: '✓'; color: #16a34a; }
+    .rule-dont .rule-body li::before { content: '✗'; color: #dc2626; }
+
+    @media (max-width: 700px) {
+      nav { padding: 0 16px; }
+      .hero, .main { padding-left: 16px; padding-right: 16px; }
+      .components-grid, .rules-grid { grid-template-columns: 1fr; }
+      .typo-row { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><sup>50</sup>ESG</div>
+  <div class="nav-links">
+    <a class="nav-link" href="home.html">Accueil</a>
+    <a class="nav-link" href="index.html">Prototype</a>
+    <a class="nav-link" href="specs.html">Specs</a>
+    <a class="nav-link" href="roadmap.html">Roadmap</a>
+    <a class="nav-link active" href="charte.html">Charte</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Design system</div>
+  <h1>Charte graphique — ESG</h1>
+  <p>Couleurs officielles, typographie, composants et règles d'usage pour l'espace candidat.</p>
+</div>
+
+<div class="main">
+
+  <!-- COULEURS -->
+  <section>
+    <div class="section-title">Couleurs</div>
+    <h2>Palette officielle</h2>
+    <p class="section-desc">Couleurs extraites du site officiel esg.fr. L'aubergine est la couleur primaire de la marque, l'orange est réservé aux actions et aux CTAs.</p>
+    <div class="colors-grid">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#2d1748"></div>
+        <div class="color-info">
+          <div class="color-name">Aubergine — Primaire</div>
+          <div class="color-hex">#2d1748</div>
+          <div class="color-usage">Navigation, headers, éléments de structure</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#e8631c"></div>
+        <div class="color-info">
+          <div class="color-name">Orange — CTA</div>
+          <div class="color-hex">#e8631c</div>
+          <div class="color-usage">Boutons principaux, liens actifs, accents</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#c9a020"></div>
+        <div class="color-info">
+          <div class="color-name">Or — Accent</div>
+          <div class="color-hex">#c9a020</div>
+          <div class="color-usage">Logo, détails premium, badge 50 ans</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#ffffff;border-bottom:1px solid #dde0e7"></div>
+        <div class="color-info">
+          <div class="color-name">Blanc</div>
+          <div class="color-hex">#ffffff</div>
+          <div class="color-usage">Fond des cards, texte sur fond sombre</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#f5f6f8"></div>
+        <div class="color-info">
+          <div class="color-name">Gris fond</div>
+          <div class="color-hex">#f5f6f8</div>
+          <div class="color-usage">Fond général des pages</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#1a1a2e"></div>
+        <div class="color-info">
+          <div class="color-name">Texte principal</div>
+          <div class="color-hex">#1a1a2e</div>
+          <div class="color-usage">Corps de texte, titres</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#6b7280"></div>
+        <div class="color-info">
+          <div class="color-name">Texte secondaire</div>
+          <div class="color-hex">#6b7280</div>
+          <div class="color-usage">Labels, descriptions, métadonnées</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#dde0e7"></div>
+        <div class="color-info">
+          <div class="color-name">Bordure</div>
+          <div class="color-hex">#dde0e7</div>
+          <div class="color-usage">Séparateurs, bordures de cards et inputs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TYPOGRAPHIE -->
+  <section>
+    <div class="section-title">Typographie</div>
+    <h2>Hiérarchie textuelle</h2>
+    <p class="section-desc">Police système : <strong>Segoe UI</strong> (Windows), <strong>SF Pro</strong> (macOS/iOS), <strong>system-ui</strong> en fallback. Pas de Google Font pour maximiser les performances.</p>
+    <div class="typo-samples">
+      <div class="typo-row">
+        <div class="typo-meta"><div class="role">Titre H1</div><div class="spec">32–42px · 800–900 · uppercase</div></div>
+        <div class="typo-preview"><span style="font-size:32px;font-weight:900;text-transform:uppercase">Rejoignez l'ESG</span></div>
+      </div>
+      <div class="typo-row">
+        <div class="typo-meta"><div class="role">Titre H2</div><div class="spec">22px · 800</div></div>
+        <div class="typo-preview"><span style="font-size:22px;font-weight:800">Créez votre compte</span></div>
+      </div>
+      <div class="typo-row">
+        <div class="typo-meta"><div class="role">Titre H3</div><div class="spec">15px · 700 · uppercase</div></div>
+        <div class="typo-preview"><span style="font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);border-bottom:2px solid var(--orange);padding-bottom:4px">Vos coordonnées</span></div>
+      </div>
+      <div class="typo-row">
+        <div class="typo-meta"><div class="role">Corps</div><div class="spec">14px · 400 · line-height 1.7</div></div>
+        <div class="typo-preview"><span style="font-size:14px;line-height:1.7;color:#6b7280">Votre dossier a bien été reçu. Notre équipe l'examinera dans les 5 jours ouvrés.</span></div>
+      </div>
+      <div class="typo-row">
+        <div class="typo-meta"><div class="role">Label champ</div><div class="spec">13px · 600</div></div>
+        <div class="typo-preview"><span style="font-size:13px;font-weight:600">Adresse e-mail</span></div>
+      </div>
+      <div class="typo-row">
+        <div class="typo-meta"><div class="role">CTA bouton</div><div class="spec">13–16px · 700 · uppercase</div></div>
+        <div class="typo-preview"><span style="font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--orange)">Candidatez en ligne</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOUTONS -->
+  <section>
+    <div class="section-title">Composants — Boutons</div>
+    <h2>Bibliothèque de boutons</h2>
+    <p class="section-desc">Chaque bouton a un rôle précis. Ne pas utiliser le bouton primaire pour des actions secondaires.</p>
+
+    <div class="btn-showcase" style="margin-bottom:12px">
+      <div class="btn-group">
+        <div class="btn-label">Primaire (CTA principal)</div>
+        <button class="btn-primary-demo">Candidatez en ligne</button>
+      </div>
+      <div class="btn-group">
+        <div class="btn-label">Secondaire (action neutre)</div>
+        <button class="btn-secondary-demo">Retour</button>
+      </div>
+    </div>
+    <div class="btn-showcase dark">
+      <div class="btn-group">
+        <div class="btn-label-white">Nav CTA (header)</div>
+        <button class="btn-nav-demo">Candidater</button>
+      </div>
+      <div class="btn-group">
+        <div class="btn-label-white">Ghost (actions secondaires nav)</div>
+        <button class="btn-ghost-demo">Modifier</button>
+      </div>
+      <div class="btn-group">
+        <div class="btn-label-white">Outline discret (lien docs)</div>
+        <button class="btn-specs-demo">Specs ↗</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPOSANTS -->
+  <section>
+    <div class="section-title">Composants — UI</div>
+    <h2>Éléments réutilisables</h2>
+    <div class="components-grid">
+
+      <div class="component-card">
+        <div class="component-label">Badges de statut</div>
+        <div class="component-preview" style="display:flex;flex-direction:column;gap:8px">
+          <span class="badge badge-started">● Candidature démarrée</span>
+          <span class="badge badge-incomplete">● Candidature incomplète</span>
+          <span class="badge badge-review">● En cours de vérification</span>
+          <span class="badge badge-interview">● Entretien planifié</span>
+          <span class="badge badge-admitted">● Admis</span>
+          <span class="badge badge-rejected">● Non admis</span>
+        </div>
+      </div>
+
+      <div class="component-card">
+        <div class="component-label">Champ de formulaire</div>
+        <div class="component-preview">
+          <label class="input-label">Adresse e-mail</label>
+          <input class="input-demo" type="email" placeholder="marie.leblanc@email.com" />
+          <div style="margin-top:16px">
+            <label class="input-label">Formation</label>
+            <select class="input-demo">
+              <option>Marketing Digital & E-commerce</option>
+              <option>Finance d'Entreprise</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="component-card">
+        <div class="component-label">Stepper de progression</div>
+        <div class="component-preview">
+          <div class="stepper-demo">
+            <div class="step-c step-done">✓</div>
+            <div class="step-line-d step-line-done"></div>
+            <div class="step-c step-done">✓</div>
+            <div class="step-line-d step-line-done"></div>
+            <div class="step-c step-active">3</div>
+            <div class="step-line-d step-line-todo"></div>
+            <div class="step-c step-todo">4</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:var(--muted)">
+            <span>Compte</span><span>Infos</span><span style="color:var(--orange);font-weight:700">Paiement</span><span>Confirm.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="component-card">
+        <div class="component-label">En-tête section (sidebar)</div>
+        <div class="component-preview">
+          <div class="side-header-demo">
+            <span>Mes informations personnelles</span>
+            <button>Modifier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="component-card">
+        <div class="component-label">Toast de confirmation</div>
+        <div class="component-preview">
+          <div class="toast-demo">✓ Informations mises à jour</div>
+        </div>
+      </div>
+
+      <div class="component-card">
+        <div class="component-label">Barre de progression</div>
+        <div class="component-preview" style="display:flex;flex-direction:column;gap:12px">
+          <div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:4px">65% — En cours</div>
+            <div style="height:4px;background:var(--border);border-radius:4px"><div style="height:4px;width:65%;background:var(--orange);border-radius:4px"></div></div>
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:4px">85% — Entretien planifié</div>
+            <div style="height:4px;background:var(--border);border-radius:4px"><div style="height:4px;width:85%;background:#3730a3;border-radius:4px"></div></div>
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:4px">30% — Docs manquants</div>
+            <div style="height:4px;background:var(--border);border-radius:4px"><div style="height:4px;width:30%;background:#dc2626;border-radius:4px"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DO / DON'T -->
+  <section>
+    <div class="section-title">Règles d'usage</div>
+    <h2>À faire / À éviter</h2>
+    <div class="rules-grid">
+      <div class="rule-card rule-do">
+        <div class="rule-header">✓ À faire</div>
+        <div class="rule-body"><ul>
+          <li>Boutons CTA principaux en orange, arrondis (border-radius 30px)</li>
+          <li>Texte des CTAs en uppercase avec letter-spacing</li>
+          <li>Headers et nav toujours en fond aubergine #2d1748</li>
+          <li>Séparateurs de section en orange (border-bottom orange)</li>
+          <li>En-têtes de card avec bordure gauche orange</li>
+          <li>Mobile-first : tester chaque écran sur 393px en premier</li>
+        </ul></div>
+      </div>
+      <div class="rule-card rule-dont">
+        <div class="rule-header">✗ À éviter</div>
+        <div class="rule-body"><ul>
+          <li>Boutons ronds sur des actions secondaires ou destructives</li>
+          <li>Utiliser l'orange comme couleur de fond de page ou de section</li>
+          <li>Mélanger plusieurs couleurs d'accent dans un même composant</li>
+          <li>Texte en or (#c9a020) sur fond blanc — contraste insuffisant</li>
+          <li>Uppercase sur les corps de texte (uniquement CTAs et labels)</li>
+          <li>Réserver la couleur or aux éléments de marque (logo, badges)</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

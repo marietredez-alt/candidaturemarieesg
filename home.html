@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESG — Espace Projet</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #2d1748;
+      --navy-light: #3d2260;
+      --orange: #e8631c;
+      --gold: #c9a020;
+      --bg: #f5f6f8;
+      --white: #ffffff;
+      --border: #dde0e7;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --shadow: 0 2px 16px rgba(0,0,0,0.08);
+    }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--navy);
+      padding: 0 48px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: white;
+      letter-spacing: 2px;
+    }
+    .logo sup { font-size: 11px; color: var(--gold); font-weight: 700; margin-right: 2px; }
+    .header-meta { font-size: 13px; color: rgba(255,255,255,0.45); }
+    .header-meta strong { color: rgba(255,255,255,0.75); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      padding: 64px 48px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: 'ESG';
+      position: absolute;
+      right: -20px;
+      top: -20px;
+      font-size: 200px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.03);
+      letter-spacing: -8px;
+      pointer-events: none;
+      user-select: none;
+    }
+    .hero-inner { max-width: 600px; }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(232,99,28,0.2);
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 38px;
+      font-weight: 900;
+      color: white;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+      max-width: 460px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+    .hero-stat .num { font-size: 26px; font-weight: 800; color: white; }
+    .hero-stat .lbl { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+
+    /* ── MAIN GRID ── */
+    .main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 52px 32px 80px;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow .2s, transform .2s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.13);
+      transform: translateY(-2px);
+    }
+    .card-top {
+      padding: 28px 28px 0;
+      flex: 1;
+    }
+    .card-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .card-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: #f0f0f5;
+      color: var(--muted);
+    }
+    .card-footer {
+      border-top: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-status { font-size: 12px; color: var(--muted); }
+    .card-cta {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--orange);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Card color variants */
+    .card-specs .card-icon { background: rgba(45,23,72,0.08); }
+    .card-proto .card-icon { background: rgba(232,99,28,0.1); }
+    .card-roadmap .card-icon { background: rgba(201,160,32,0.1); }
+    .card-charte .card-icon { background: rgba(22,163,74,0.1); }
+
+    .card-specs:hover .card-cta,
+    .card-proto:hover .card-cta,
+    .card-roadmap:hover .card-cta,
+    .card-charte:hover .card-cta { text-decoration: underline; }
+
+    /* ── BOTTOM ROW ── */
+    .bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .info-card {
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 24px;
+    }
+    .info-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row .lbl { color: var(--muted); }
+    .info-row .val { font-weight: 600; }
+    .badge-v1 { background: #dcfce7; color: #14532d; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+    .badge-v2 { background: #f3f4f6; color: var(--muted); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+
+    .scope-list { list-style: none; padding: 0; }
+    .scope-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 0;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+    .scope-list li:last-child { border-bottom: none; }
+    .scope-list .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+    .in-scope .dot { background: #16a34a; }
+    .out-scope .dot { background: var(--border); }
+    .out-scope { color: var(--muted); }
+
+    @media (max-width: 768px) {
+      header { padding: 0 20px; }
+      .hero { padding: 40px 20px 48px; }
+      .hero h1 { font-size: 26px; }
+      .main { padding: 32px 16px 60px; }
+      .cards-grid, .bottom-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><sup>50</sup>ESG</div>
+  <div class="header-meta">Projet <strong>Espace Candidat</strong> · Galileo Global Education</div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Documentation projet</div>
+    <h1>Espace Candidat<br><span>ESG</span></h1>
+    <p>Parcours de candidature en ligne et tableau de bord candidat. Retrouvez ici l'ensemble des ressources du projet.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">7</div><div class="lbl">Étapes de candidature</div></div>
+      <div class="hero-stat"><div class="num">4</div><div class="lbl">Personas</div></div>
+      <div class="hero-stat"><div class="num">10</div><div class="lbl">Campus</div></div>
+      <div class="hero-stat"><div class="num">6</div><div class="lbl">Statuts candidature</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="section-label">Ressources du projet</div>
+  <div class="cards-grid">
+
+    <!-- Prototype -->
+    <a class="card card-proto" href="index.html">
+      <div class="card-top">
+        <div class="card-icon">🖥️</div>
+        <h2>Prototype interactif</h2>
+        <p>Navigation complète du parcours de candidature et de l'espace candidat. Testable en mode mobile et desktop.</p>
+        <div class="card-tags">
+          <span class="tag">Mobile-first</span>
+          <span class="tag">7 étapes</span>
+          <span class="tag">Dashboard</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-status">Mis à jour — Juin 2026</span>
+        <span class="card-cta">Ouvrir →</span>
+      </div>
+    </a>
+
+    <!-- Specs -->
+    <a class="card card-specs" href="specs.html">
+      <div class="card-top">
+        <div class="card-icon">📋</div>
+        <h2>Spécifications fonctionnelles</h2>
+        <p>Description détaillée de chaque écran, champ, règle métier, statut et comportement de navigation.</p>
+        <div class="card-tags">
+          <span class="tag">Parcours complet</span>
+          <span class="tag">Règles métier</span>
+          <span class="tag">Workflow</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-status">v1.0 · Juin 2026</span>
+        <span class="card-cta">Consulter →</span>
+      </div>
+    </a>
+
+    <!-- Roadmap -->
+    <a class="card card-roadmap" href="roadmap.html">
+      <div class="card-top">
+        <div class="card-icon">🗺️</div>
+        <h2>Roadmap</h2>
+        <p>Vision produit, périmètre v1 en cours, fonctionnalités prévues en v2 et points à cadrer.</p>
+        <div class="card-tags">
+          <span class="tag">v1 en cours</span>
+          <span class="tag">v2 planifiée</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-status">Mis à jour — Juin 2026</span>
+        <span class="card-cta">Voir →</span>
+      </div>
+    </a>
+
+    <!-- Charte -->
+    <a class="card card-charte" href="charte.html">
+      <div class="card-top">
+        <div class="card-icon">🎨</div>
+        <h2>Charte graphique</h2>
+        <p>Couleurs officielles ESG, typographie, composants UI, règles d'usage et guide d'accessibilité.</p>
+        <div class="card-tags">
+          <span class="tag">Couleurs</span>
+          <span class="tag">Typographie</span>
+          <span class="tag">Composants</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-status">Charte officielle esg.fr</span>
+        <span class="card-cta">Explorer →</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- Bottom row -->
+  <div class="bottom-row">
+    <div class="info-card">
+      <h3>Informations projet</h3>
+      <div class="info-row"><span class="lbl">Groupe</span><span class="val">Galileo Global Education</span></div>
+      <div class="info-row"><span class="lbl">École</span><span class="val">ESG</span></div>
+      <div class="info-row"><span class="lbl">Campus</span><span class="val">10 en France</span></div>
+      <div class="info-row"><span class="lbl">Plateforme</span><span class="val">Web · Mobile-first</span></div>
+      <div class="info-row"><span class="lbl">Version actuelle</span><span class="val"><span class="badge-v1">v1</span></span></div>
+      <div class="info-row"><span class="lbl">Stack technique</span><span class="val">À définir</span></div>
+      <div class="info-row"><span class="lbl">Outil de paiement</span><span class="val">À définir</span></div>
+    </div>
+    <div class="info-card">
+      <h3>Périmètre</h3>
+      <ul class="scope-list">
+        <li class="in-scope"><div class="dot"></div><span>Parcours de candidature (7 étapes)</span></li>
+        <li class="in-scope"><div class="dot"></div><span>Validation du compte par SMS (OTP)</span></li>
+        <li class="in-scope"><div class="dot"></div><span>Tableau de bord candidat</span></li>
+        <li class="in-scope"><div class="dot"></div><span>Gestion des informations personnelles</span></li>
+        <li class="in-scope"><div class="dot"></div><span>Suivi des statuts de candidature</span></li>
+        <li class="out-scope"><div class="dot"></div><span>Parcours d'inscription (v2)</span></li>
+        <li class="out-scope"><div class="dot"></div><span>Prise de rendez-vous d'admission (v2)</span></li>
+        <li class="out-scope"><div class="dot"></div><span>Notifications push (v2)</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

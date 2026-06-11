@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESG — Tests création de compte & OTP</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f5f6f8; color: #1a1a2e; padding: 32px 16px 80px; }
+    .header { max-width: 760px; margin: 0 auto 36px; }
+    .header h1 { font-size: 26px; font-weight: 800; margin-bottom: 4px; }
+    .header p { color: #6b7280; font-size: 14px; }
+    .back { display: inline-block; margin-bottom: 20px; font-size: 13px; color: #2d1748; text-decoration: none; font-weight: 600; }
+    .back:hover { text-decoration: underline; }
+    .suite { max-width: 760px; margin: 0 auto 32px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); overflow: hidden; }
+    .suite-header { background: #2d1748; color: white; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+    .suite-header h2 { font-size: 15px; font-weight: 700; }
+    .suite-count { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.7); }
+    .test-row { display: flex; align-items: flex-start; gap: 14px; padding: 12px 24px; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+    .test-row:last-child { border-bottom: none; }
+    .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .test-name { font-weight: 600; color: #1a1a2e; }
+    .test-detail { color: #6b7280; font-size: 12px; margin-top: 2px; }
+    .summary { max-width: 760px; margin: 0 auto 16px; padding: 18px 24px; border-radius: 10px; font-size: 15px; font-weight: 700; }
+    .summary.all-pass { background: #dcfce7; color: #14532d; }
+    .summary.has-fail { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <a class="back" href="index.html">← Prototype</a>
+  <h1>Tests — Création de compte &amp; OTP</h1>
+  <p>Vérifie les fonctions de validation et la logique de l'OTP. Ouvrir dans un navigateur, aucune dépendance requise.</p>
+</div>
+
+<div id="output"></div>
+
+<script>
+  // ─── FONCTIONS PURES (dupliquées depuis index.html) ────────
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  }
+
+  function isValidPhone(phone) {
+    const c = phone.replace(/[\s\-\.\(\)\/]/g, '');
+    if (/^0[1-9]\d{8}$/.test(c)) return true;
+    if (/^\+\d{7,14}$/.test(c)) return true;
+    return false;
+  }
+
+  function isNonEmpty(value) {
+    return typeof value === 'string' && value.trim().length > 0;
+  }
+
+  function isFormationSelected(niveau, rythme, formation) {
+    return isNonEmpty(niveau) && isNonEmpty(rythme) && isNonEmpty(formation);
+  }
+
+  const REGISTERED_PHONES = ['+33777777777', '0777777777'];
+
+  function normalizePhone(phone) {
+    return phone.replace(/[\s\-\.\(\)]/g, '');
+  }
+
+  function isPhoneAlreadyRegistered(phone) {
+    return REGISTERED_PHONES.includes(normalizePhone(phone));
+  }
+
+  function maskPhone(phone) {
+    const c = normalizePhone(phone);
+    if (c.length < 6) return c;
+    const start = c.slice(0, 6);
+    const end = c.slice(-2);
+    const dots = '•'.repeat(Math.max(c.length - 8, 2));
+    return start + ' ' + dots + ' ' + end;
+  }
+
+  function buildOtpState() {
+    return { attempts: 0, resends: 0, blocked: false };
+  }
+
+  function recordOtpAttempt(state) {
+    const next = Object.assign({}, state, { attempts: state.attempts + 1 });
+    if (next.attempts >= 3) next.blocked = true;
+    return next;
+  }
+
+  function recordOtpResend(state) {
+    const next = Object.assign({}, state, { resends: state.resends + 1 });
+    if (next.resends >= 3) next.blocked = true;
+    return next;
+  }
+
+  // ─── RUNNER ────────────────────────────────────────────────
+
+  const suites = [];
+  let currentSuite = null;
+
+  function suite(name, fn) {
+    currentSuite = { name, tests: [] };
+    suites.push(currentSuite);
+    fn();
+  }
+
+  function test(name, actual, expected) {
+    const pass = actual === expected;
+    currentSuite.tests.push({ name, pass, actual, expected });
+  }
+
+  // ─── SUITES DE TESTS ───────────────────────────────────────
+
+  suite('isValidEmail — validation du format e-mail', function() {
+    test('Email standard valide',              isValidEmail('marie@email.com'),       true);
+    test('Email avec sous-domaine valide',     isValidEmail('user@domain.fr'),        true);
+    test('Email avec point dans le nom',       isValidEmail('m.leblanc@esg.fr'),      true);
+    test('Email sans @',                       isValidEmail('notanemail'),            false);
+    test('Email sans domaine',                 isValidEmail('user@'),                 false);
+    test('Email avec espaces',                 isValidEmail('user @domain.fr'),       false);
+    test('Email vide',                         isValidEmail(''),                      false);
+    test('Email juste @',                      isValidEmail('@'),                     false);
+  });
+
+  suite('isValidPhone — validation du numéro de téléphone', function() {
+    test('Mobile français +33 6 (avec espaces)', isValidPhone('+33 6 12 34 56 78'),   true);
+    test('Mobile français +33 7',                isValidPhone('+33712345678'),         true);
+    test('Format local 06',                      isValidPhone('0612345678'),           true);
+    test('Format local 07',                      isValidPhone('0712345678'),           true);
+    test('Numéro UK',                            isValidPhone('+44 7911 123456'),      true);
+    test('Numéro belge',                         isValidPhone('+32 487 12 34 56'),     true);
+    test('9 chiffres sans indicatif (bug)',       isValidPhone('612345678'),            false);
+    test('9 chiffres avec 00 (pas +)',           isValidPhone('0033612345678'),        false);
+    test('Trop court',                           isValidPhone('12345'),                false);
+    test('Lettres',                              isValidPhone('abcdefgh'),             false);
+    test('Vide',                                 isValidPhone(''),                     false);
+    test('Numéro trop long (15+ chiffres)',      isValidPhone('+331234567890123456'),  false);
+  });
+
+  suite('isNonEmpty — champ non vide', function() {
+    test('Valeur normale',          isNonEmpty('Marie'),   true);
+    test('Valeur avec espaces',     isNonEmpty('  '),      false);
+    test('Chaîne vide',             isNonEmpty(''),        false);
+    test('Nombre (non-string)',     isNonEmpty(42),        false);
+    test('null',                    isNonEmpty(null),      false);
+  });
+
+  suite('isFormationSelected — sélection complète', function() {
+    test('Tous remplis',             isFormationSelected('bac5', 'alternance', 'mde'), true);
+    test('Niveau manquant',          isFormationSelected('', 'alternance', 'mde'),     false);
+    test('Rythme manquant',          isFormationSelected('bac5', '', 'mde'),           false);
+    test('Formation manquante',      isFormationSelected('bac5', 'alternance', ''),    false);
+    test('Tout vide',                isFormationSelected('', '', ''),                  false);
+  });
+
+  suite('isPhoneAlreadyRegistered — numéro existant (AC1.e)', function() {
+    test('Numéro enregistré +33 7 77…',      isPhoneAlreadyRegistered('+33777777777'),          true);
+    test('Numéro enregistré avec espaces',   isPhoneAlreadyRegistered('+33 7 77 77 77 77'),     true);
+    test('Numéro enregistré format local',   isPhoneAlreadyRegistered('0777777777'),            true);
+    test('Numéro non enregistré',            isPhoneAlreadyRegistered('+33612345678'),          false);
+    test('Numéro non enregistré formaté',    isPhoneAlreadyRegistered('+33 6 12 34 56 78'),     false);
+  });
+
+  suite('maskPhone — masquage du numéro', function() {
+    test('Format FR long',    maskPhone('+33612345678').startsWith('+33612'),  true);
+    test('Fin visible',       maskPhone('+33612345678').endsWith('78'),        true);
+    test('Contient des •',    maskPhone('+33612345678').includes('•'),         true);
+    test('Numéro court',      maskPhone('12345'),                              '12345');
+  });
+
+  suite('OTP state machine — logique des tentatives et renvois', function() {
+    let s = buildOtpState();
+    test('État initial : non bloqué',         s.blocked,                        false);
+    test('État initial : 0 tentatives',       s.attempts,                       0);
+    test('État initial : 0 renvois',          s.resends,                        0);
+
+    s = recordOtpAttempt(s);
+    test('1 tentative : non bloqué',          s.blocked,                        false);
+    test('1 tentative : compteur = 1',        s.attempts,                       1);
+
+    s = recordOtpAttempt(s);
+    test('2 tentatives : non bloqué',         s.blocked,                        false);
+
+    s = recordOtpAttempt(s);
+    test('3 tentatives : bloqué (AC4.d)',     s.blocked,                        true);
+    test('3 tentatives : compteur = 3',       s.attempts,                       3);
+
+    let r = buildOtpState();
+    r = recordOtpResend(r);
+    r = recordOtpResend(r);
+    test('2 renvois : non bloqué',            r.blocked,                        false);
+    r = recordOtpResend(r);
+    test('3 renvois : bloqué (AC4.d)',        r.blocked,                        true);
+    test('3 renvois : compteur = 3',          r.resends,                        3);
+  });
+
+  // ─── RENDU ─────────────────────────────────────────────────
+
+  let totalPass = 0, totalFail = 0;
+  const output = document.getElementById('output');
+
+  suites.forEach(function(s) {
+    const suitePass = s.tests.filter(function(t) { return t.pass; }).length;
+    const suiteFail = s.tests.length - suitePass;
+    totalPass += suitePass;
+    totalFail += suiteFail;
+
+    let html = '<div class="suite">';
+    html += '<div class="suite-header"><h2>' + s.name + '</h2><span class="suite-count">' + suitePass + '/' + s.tests.length + ' réussis</span></div>';
+
+    s.tests.forEach(function(t) {
+      const icon = t.pass ? '✅' : '❌';
+      const detail = t.pass ? '' : '<div class="test-detail">Attendu : <strong>' + JSON.stringify(t.expected) + '</strong> — Obtenu : <strong>' + JSON.stringify(t.actual) + '</strong></div>';
+      html += '<div class="test-row"><div class="icon">' + icon + '</div><div><div class="test-name">' + t.name + '</div>' + detail + '</div></div>';
+    });
+
+    html += '</div>';
+    output.insertAdjacentHTML('beforeend', html);
+  });
+
+  const summaryClass = totalFail === 0 ? 'all-pass' : 'has-fail';
+  const summaryMsg = totalFail === 0
+    ? '✅ Tous les tests passent — ' + totalPass + '/' + (totalPass + totalFail)
+    : '❌ ' + totalFail + ' test(s) échoué(s) sur ' + (totalPass + totalFail);
+
+  output.insertAdjacentHTML('beforeend', '<div class="summary ' + summaryClass + '">' + summaryMsg + '</div>');
+</script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESG — Roadmap</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #2d1748;
+      --orange: #e8631c;
+      --gold: #c9a020;
+      --bg: #f5f6f8;
+      --white: #fff;
+      --border: #dde0e7;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+    }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--navy);
+      padding: 0 40px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { font-size: 20px; font-weight: 800; color: white; letter-spacing: 2px; }
+    .logo sup { font-size: 10px; color: var(--gold); }
+    .nav-links { display: flex; gap: 8px; }
+    .nav-link {
+      font-size: 13px; font-weight: 600;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: all .15s;
+    }
+    .nav-link:hover { color: white; background: rgba(255,255,255,.08); }
+    .nav-link.active { color: white; background: rgba(232,99,28,.2); }
+    .nav-back { font-size: 13px; color: rgba(255,255,255,.45); text-decoration: none; }
+    .nav-back:hover { color: white; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy), #3d2260);
+      padding: 48px 40px;
+      color: white;
+    }
+    .hero-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--orange); margin-bottom: 10px; }
+    .hero h1 { font-size: 30px; font-weight: 900; margin-bottom: 8px; }
+    .hero p { font-size: 15px; color: rgba(255,255,255,.65); max-width: 480px; }
+
+    /* ── MAIN ── */
+    .main { max-width: 960px; margin: 0 auto; padding: 48px 32px 80px; }
+
+    /* ── VERSION BLOCK ── */
+    .version-block { margin-bottom: 48px; }
+    .version-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .version-tag {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 16px;
+      border-radius: 20px;
+    }
+    .v1 { background: var(--orange); color: white; }
+    .v2 { background: var(--border); color: var(--muted); }
+    .version-title { font-size: 20px; font-weight: 800; }
+    .version-sub { font-size: 14px; color: var(--muted); margin-top: 2px; }
+
+    /* ── FEATURE CARDS ── */
+    .features { display: flex; flex-direction: column; gap: 12px; }
+    .feature {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .feature-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+    .feature-body { flex: 1; }
+    .feature-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .feature-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .feature-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+    .status-chip {
+      font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: 20px;
+      white-space: nowrap;
+    }
+    .done    { background: #dcfce7; color: #14532d; }
+    .wip     { background: #fef3c7; color: #92400e; }
+    .todo    { background: #e0e7ff; color: #3730a3; }
+    .tbd     { background: #f3f4f6; color: var(--muted); }
+    .v2-chip { background: #f3f4f6; color: var(--muted); font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
+
+    /* ── OPEN QUESTIONS ── */
+    .questions { margin-top: 48px; }
+    .questions h2 { font-size: 18px; font-weight: 800; margin-bottom: 16px; }
+    .question-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--orange);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .question-item .q-label {
+      font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .8px;
+      color: var(--orange); margin-bottom: 4px;
+    }
+    .question-item p { color: var(--text); line-height: 1.5; }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 16px; }
+      .hero, .main { padding-left: 16px; padding-right: 16px; }
+      .feature { flex-direction: column; gap: 10px; }
+      .feature-right { flex-direction: row; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><sup>50</sup>ESG</div>
+  <div class="nav-links">
+    <a class="nav-link" href="home.html">Accueil</a>
+    <a class="nav-link" href="index.html">Prototype</a>
+    <a class="nav-link" href="specs.html">Specs</a>
+    <a class="nav-link active" href="roadmap.html">Roadmap</a>
+    <a class="nav-link" href="charte.html">Charte</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Vision produit</div>
+  <h1>Roadmap — Espace Candidat ESG</h1>
+  <p>Périmètre v1 en cours de conception, fonctionnalités prévues en v2 et questions ouvertes.</p>
+</div>
+
+<div class="main">
+
+  <!-- V1 -->
+  <div class="version-block">
+    <div class="version-header">
+      <span class="version-tag v1">v1 — En cours</span>
+      <div>
+        <div class="version-title">Candidature & Compte candidat</div>
+        <div class="version-sub">Parcours de candidature complet + espace de suivi</div>
+      </div>
+    </div>
+    <div class="features">
+
+      <div class="feature">
+        <div class="feature-icon">📝</div>
+        <div class="feature-body">
+          <div class="feature-title">Parcours de candidature — 7 étapes</div>
+          <div class="feature-desc">Sélection de formation → Création de compte → Validation SMS → Récap → Infos perso → Diplôme & documents → Paiement & confirmation.</div>
+        </div>
+        <div class="feature-right"><span class="status-chip wip">En conception</span></div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🔐</div>
+        <div class="feature-body">
+          <div class="feature-title">Validation OTP par SMS</div>
+          <div class="feature-desc">Vérification de l'identité du candidat lors de la création de compte. Code à 6 chiffres, validité 10 min, renvoi possible après 60s.</div>
+        </div>
+        <div class="feature-right"><span class="status-chip todo">À développer</span></div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🏠</div>
+        <div class="feature-body">
+          <div class="feature-title">Tableau de bord candidat</div>
+          <div class="feature-desc">Page "Mon compte candidat" : suivi des candidatures avec statuts, informations personnelles modifiables, parcours académique.</div>
+        </div>
+        <div class="feature-right"><span class="status-chip wip">En conception</span></div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">📊</div>
+        <div class="feature-body">
+          <div class="feature-title">Statuts & cycle de vie des candidatures</div>
+          <div class="feature-desc">6 statuts : Démarrée → Incomplète → En vérification → Entretien planifié → Admis / Non admis. Transitions gérées par le call center et l'équipe admissions.</div>
+        </div>
+        <div class="feature-right"><span class="status-chip wip">En conception</span></div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">📁</div>
+        <div class="feature-body">
+          <div class="feature-title">Upload de documents</div>
+          <div class="feature-desc">Téléversement des pièces obligatoires (relevé de notes, pièce d'identité, CV). Formats PDF/JPG/PNG, max 5 Mo par fichier.</div>
+        </div>
+        <div class="feature-right"><span class="status-chip todo">À développer</span></div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">💳</div>
+        <div class="feature-body">
+          <div class="feature-title">Paiement des frais de candidature</div>
+          <div class="feature-desc">Règlement en ligne des frais de candidature. Outil de paiement non encore défini.</div>
+        </div>
+        <div class="feature-right"><span class="status-chip tbd">À cadrer</span></div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">📱</div>
+        <div class="feature-body">
+          <div class="feature-title">Responsive mobile-first</div>
+          <div class="feature-desc">Interface optimisée mobile (candidature) avec continuation possible sur desktop. Toggle mobile/desktop disponible dans le prototype.</div>
+        </div>
+        <div class="feature-right"><span class="status-chip done">Prototypé</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- V2 -->
+  <div class="version-block">
+    <div class="version-header">
+      <span class="version-tag v2">v2 — Planifiée</span>
+      <div>
+        <div class="version-title">Inscription & fonctionnalités avancées</div>
+        <div class="version-sub">Post-admission — à spécifier</div>
+      </div>
+    </div>
+    <div class="features">
+
+      <div class="feature">
+        <div class="feature-icon">🎓</div>
+        <div class="feature-body">
+          <div class="feature-title">Parcours d'inscription</div>
+          <div class="feature-desc">Démarré après admission — contrat, frais de scolarité, sélection de l'option de financement. Périmètre à définir.</div>
+        </div>
+        <div class="feature-right"><span class="v2-chip">v2</span></div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">📅</div>
+        <div class="feature-body">
+          <div class="feature-title">Prise de rendez-vous d'admission</div>
+          <div class="feature-desc">Interface de sélection de créneaux pour le rendez-vous d'admission, intégrée dans l'espace candidat. Logique de disponibilités à spécifier.</div>
+        </div>
+        <div class="feature-right"><span class="v2-chip">v2</span></div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🔔</div>
+        <div class="feature-body">
+          <div class="feature-title">Notifications push & e-mail</div>
+          <div class="feature-desc">Alertes en temps réel sur les changements de statut, rappels de documents manquants, confirmation de rendez-vous.</div>
+        </div>
+        <div class="feature-right"><span class="v2-chip">v2</span></div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">➕</div>
+        <div class="feature-body">
+          <div class="feature-title">Ajout de diplôme depuis le compte candidat</div>
+          <div class="feature-desc">Permettre au candidat d'enrichir son parcours académique après la candidature initiale.</div>
+        </div>
+        <div class="feature-right"><span class="v2-chip">v2</span></div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🔄</div>
+        <div class="feature-body">
+          <div class="feature-title">Re-validation e-mail après modification</div>
+          <div class="feature-desc">Si le candidat modifie son e-mail depuis le compte candidat, déclencher une re-validation OTP.</div>
+        </div>
+        <div class="feature-right"><span class="v2-chip">v2</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Open questions -->
+  <div class="questions">
+    <h2>❓ Points ouverts</h2>
+
+    <div class="question-item">
+      <div class="q-label">Paiement</div>
+      <p>Quel outil de paiement sera utilisé ? (Stripe, Adyen, autre) — impacte l'intégration technique et les flows de paiement échoué.</p>
+    </div>
+    <div class="question-item">
+      <div class="q-label">Stack technique</div>
+      <p>Frontend et backend non définis. Les spécifications sont pour l'instant tech-agnostiques.</p>
+    </div>
+    <div class="question-item">
+      <div class="q-label">Prise de rendez-vous</div>
+      <p>Le candidat sélectionne un créneau depuis l'app — quelle est la source de disponibilités ? Agenda Google/Outlook, outil dédié (Calendly, etc.) ?</p>
+    </div>
+    <div class="question-item">
+      <div class="q-label">Multi-campus</div>
+      <p>Un candidat peut-il postuler sur plusieurs campus pour la même formation ? Ou une candidature = un campus ?</p>
+    </div>
+    <div class="question-item">
+      <div class="q-label">Frais de candidature</div>
+      <p>Le montant est-il uniforme pour toutes les formations et tous les campus, ou variable ?</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

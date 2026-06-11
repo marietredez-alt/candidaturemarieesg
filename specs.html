@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESG — Spécifications fonctionnelles</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #2d1748;
+      --orange: #e8631c;
+      --gold: #c9a020;
+      --bg: #f5f6f8;
+      --white: #ffffff;
+      --border: #dde0e7;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --info: #2563eb;
+      --sidebar-w: 260px;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    aside {
+      width: var(--sidebar-w);
+      background: var(--navy);
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      overflow-y: auto;
+      padding: 28px 0 40px;
+      z-index: 100;
+    }
+    aside::-webkit-scrollbar { width: 4px; }
+    aside::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 4px; }
+
+    .sidebar-logo {
+      padding: 0 24px 24px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      margin-bottom: 20px;
+    }
+    .sidebar-logo .logo-text {
+      font-size: 20px;
+      font-weight: 800;
+      color: white;
+      letter-spacing: 2px;
+    }
+    .sidebar-logo .logo-text span { color: var(--gold); font-size: 11px; vertical-align: super; margin-right: 2px; }
+    .sidebar-logo .doc-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,.45);
+      margin-top: 4px;
+    }
+
+    .sidebar-section-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,.35);
+      padding: 16px 24px 6px;
+    }
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 24px;
+      color: rgba(255,255,255,.65);
+      text-decoration: none;
+      font-size: 13px;
+      transition: all .15s;
+      border-left: 3px solid transparent;
+    }
+    .sidebar-link:hover { color: white; background: rgba(255,255,255,.06); }
+    .sidebar-link.active { color: white; border-left-color: var(--orange); background: rgba(232,99,28,.1); }
+    .sidebar-link .num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--orange);
+      min-width: 18px;
+    }
+
+    .sidebar-back {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 20px 24px 0;
+      padding: 9px 14px;
+      background: rgba(255,255,255,.08);
+      border-radius: 8px;
+      color: rgba(255,255,255,.7);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .sidebar-back:hover { background: rgba(255,255,255,.14); color: white; }
+
+    /* ── MAIN ── */
+    main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 48px 56px 80px;
+      max-width: calc(860px + var(--sidebar-w));
+    }
+
+    /* ── HEADER ── */
+    .doc-header {
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 2px solid var(--border);
+    }
+    .doc-header .badge {
+      display: inline-block;
+      background: rgba(232,99,28,.12);
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .doc-header h1 { font-size: 32px; font-weight: 800; margin-bottom: 10px; }
+    .doc-header p { color: var(--muted); font-size: 15px; max-width: 580px; line-height: 1.6; }
+    .doc-meta {
+      display: flex;
+      gap: 24px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .doc-meta-item { font-size: 13px; color: var(--muted); }
+    .doc-meta-item strong { color: var(--text); }
+
+    /* ── SECTIONS ── */
+    section {
+      margin-bottom: 56px;
+      scroll-margin-top: 32px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .section-num {
+      width: 32px; height: 32px;
+      background: var(--navy);
+      color: white;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    h2 { font-size: 22px; font-weight: 800; }
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 28px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--orange);
+      display: inline-block;
+    }
+    h4 { font-size: 14px; font-weight: 700; margin: 20px 0 8px; }
+    p { font-size: 14px; line-height: 1.7; color: var(--text); margin-bottom: 12px; }
+    ul, ol { padding-left: 20px; margin-bottom: 12px; }
+    li { font-size: 14px; line-height: 1.7; margin-bottom: 4px; }
+
+    /* ── STEP CARD ── */
+    .step-card {
+      background: var(--white);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .step-card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 20px;
+      background: #f9f9fb;
+      border-bottom: 1px solid var(--border);
+    }
+    .step-badge {
+      background: var(--navy);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .step-card-header h4 { margin: 0; font-size: 15px; }
+    .step-card-body { padding: 18px 20px; }
+    .field-list { display: flex; flex-direction: column; gap: 8px; }
+    .field-row {
+      display: grid;
+      grid-template-columns: 160px 1fr auto;
+      gap: 12px;
+      align-items: start;
+      font-size: 13px;
+      padding: 8px 12px;
+      background: #f9f9fb;
+      border-radius: 6px;
+    }
+    .field-name { font-weight: 600; }
+    .field-desc { color: var(--muted); }
+    .field-req {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .req-obl { background: #fee2e2; color: var(--danger); }
+    .req-opt { background: #f0fdf4; color: var(--success); }
+
+    /* ── TABLE ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    th {
+      background: var(--navy);
+      color: white;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+    th:first-child { border-radius: 8px 0 0 0; }
+    th:last-child { border-radius: 0 8px 0 0; }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #fafafa; }
+
+    /* ── STATUS BADGES ── */
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .s-started   { background: #e0e7ff; color: #3730a3; }
+    .s-incomplete { background: #fee2e2; color: var(--danger); }
+    .s-review    { background: #fef3c7; color: #92400e; }
+    .s-interview { background: #f0fdf4; color: #14532d; }
+    .s-admitted  { background: #dcfce7; color: #14532d; border: 1px solid #bbf7d0; }
+    .s-rejected  { background: #f3f4f6; color: #374151; }
+
+    /* ── FLOW ── */
+    .flow {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 16px 0;
+    }
+    .flow-step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .flow-line-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 32px;
+      flex-shrink: 0;
+    }
+    .flow-dot {
+      width: 32px; height: 32px;
+      background: var(--navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .flow-connector {
+      width: 2px;
+      flex: 1;
+      min-height: 24px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+    .flow-content {
+      padding-bottom: 20px;
+      flex: 1;
+    }
+    .flow-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .flow-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* ── RULE BOX ── */
+    .rule-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--orange);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+    .rule-box .rule-title { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+    .rule-box p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* ── OUT OF SCOPE ── */
+    .oos-box {
+      background: #f9f9fb;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+    }
+    .oos-box ul { margin: 0; }
+
+    /* ── PERSONA CARDS ── */
+    .personas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .persona-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .persona-card .persona-icon { font-size: 24px; margin-bottom: 8px; }
+    .persona-card h4 { margin: 0 0 6px; font-size: 14px; }
+    .persona-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    @media (max-width: 900px) {
+      aside { display: none; }
+      main { margin-left: 0; padding: 32px 20px 60px; }
+      .personas { grid-template-columns: 1fr; }
+      .field-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<aside>
+  <div class="sidebar-logo">
+    <div class="logo-text"><span>50</span>ESG</div>
+    <div class="doc-label">Spécifications fonctionnelles</div>
+  </div>
+
+  <div class="sidebar-section-title">Document</div>
+  <a class="sidebar-link" href="#intro"><span class="num">—</span> Introduction</a>
+  <a class="sidebar-link" href="#personas"><span class="num">—</span> Personas</a>
+
+  <div class="sidebar-section-title">Parcours candidature</div>
+  <a class="sidebar-link" href="#etape1"><span class="num">1</span> Sélection formation</a>
+  <a class="sidebar-link" href="#etape2"><span class="num">2</span> Création de compte</a>
+  <a class="sidebar-link" href="#etape3"><span class="num">3</span> Validation SMS</a>
+  <a class="sidebar-link" href="#etape4"><span class="num">4</span> Récapitulatif</a>
+  <a class="sidebar-link" href="#etape5"><span class="num">5</span> Infos personnelles</a>
+  <a class="sidebar-link" href="#etape6"><span class="num">6</span> Diplôme & documents</a>
+  <a class="sidebar-link" href="#etape7"><span class="num">7</span> Paiement & confirmation</a>
+
+  <div class="sidebar-section-title">Espace candidat</div>
+  <a class="sidebar-link" href="#dashboard"><span class="num">—</span> Vue d'ensemble</a>
+  <a class="sidebar-link" href="#candidatures"><span class="num">—</span> Mes candidatures</a>
+  <a class="sidebar-link" href="#compte"><span class="num">—</span> Mon compte</a>
+  <a class="sidebar-link" href="#parcours-acad"><span class="num">—</span> Parcours académique</a>
+
+  <div class="sidebar-section-title">Règles métier</div>
+  <a class="sidebar-link" href="#statuts"><span class="num">—</span> Statuts & cycle de vie</a>
+  <a class="sidebar-link" href="#workflow"><span class="num">—</span> Workflow call center</a>
+  <a class="sidebar-link" href="#navigation"><span class="num">—</span> Navigation</a>
+  <a class="sidebar-link" href="#hors-scope"><span class="num">—</span> Hors scope</a>
+
+  <a class="sidebar-back" href="home.html">← Accueil projet</a>
+  <a class="sidebar-back" href="index.html" style="margin-top:8px">🖥 Prototype</a>
+</aside>
+
+<!-- ── MAIN ── -->
+<main>
+
+  <!-- Header -->
+  <div class="doc-header" id="intro">
+    <div class="badge">v1.0 · Juin 2026</div>
+    <h1>Espace Candidat ESG</h1>
+    <p>Spécifications fonctionnelles du parcours de candidature en ligne et du tableau de bord candidat. Ce document couvre l'ensemble des écrans, règles métier et états de l'application.</p>
+    <div class="doc-meta">
+      <div class="doc-meta-item"><strong>Groupe</strong> Galileo Global Education</div>
+      <div class="doc-meta-item"><strong>École</strong> ESG — 10 campus en France</div>
+      <div class="doc-meta-item"><strong>Scope</strong> Candidature + Compte candidat</div>
+      <div class="doc-meta-item"><strong>Plateforme</strong> Mobile-first + Desktop</div>
+    </div>
+  </div>
+
+  <!-- Personas -->
+  <section id="personas">
+    <div class="section-header">
+      <div class="section-num">👤</div>
+      <h2>Personas</h2>
+    </div>
+    <p>Quatre profils types d'utilisateurs ont été identifiés. Le parcours est conçu pour être accessible à tous, avec une priorité mobile (la majorité des candidatures démarrent sur mobile et peuvent être finalisées sur desktop).</p>
+    <div class="personas">
+      <div class="persona-card">
+        <div class="persona-icon">🎓</div>
+        <h4>Lycéen</h4>
+        <p>En fin de Terminale, cherche un Bachelor. Utilise principalement son mobile. Attend un parcours simple et rassurant.</p>
+      </div>
+      <div class="persona-card">
+        <div class="persona-icon">👨‍👩‍👧</div>
+        <h4>Parent d'élève</h4>
+        <p>Candidate pour son enfant. Utilise plutôt le desktop. Priorité : clarté des informations et confiance dans l'école.</p>
+      </div>
+      <div class="persona-card">
+        <div class="persona-icon">📚</div>
+        <h4>Étudiant Licence</h4>
+        <p>Cherche un Master Bac+5. Veut comparer les formations rapidement et candidater efficacement.</p>
+      </div>
+      <div class="persona-card">
+        <div class="persona-icon">💼</div>
+        <h4>Professionnel</h4>
+        <p>Reprend ou approfondit ses études. Intéressé par l'alternance. Démarre sur mobile, finalise sur desktop.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PARCOURS DE CANDIDATURE ══ -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">📋</div>
+      <h2>Parcours de candidature</h2>
+    </div>
+    <p>Le parcours se déroule en <strong>7 étapes linéaires</strong>. Un indicateur de progression (stepper) est visible à chaque étape. La navigation "Retour à l'accueil" est accessible depuis toutes les étapes via la barre de navigation.</p>
+  </section>
+
+  <!-- Étape 1 -->
+  <section id="etape1">
+    <div class="step-card">
+      <div class="step-card-header">
+        <span class="step-badge">Étape 1</span>
+        <h4>Sélection de la formation</h4>
+      </div>
+      <div class="step-card-body">
+        <p>Premier écran du parcours. Le prospect choisit sa formation avant de créer son compte, afin de personnaliser les étapes suivantes.</p>
+        <h4>Champs</h4>
+        <div class="field-list">
+          <div class="field-row">
+            <span class="field-name">Niveau</span>
+            <span class="field-desc">Bac, Bac+2/3 (Bachelor), Bac+5 (Master/Mastère)</span>
+            <span class="field-req req-obl">Obligatoire</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">Rythme</span>
+            <span class="field-desc">Initial ou Alternance</span>
+            <span class="field-req req-obl">Obligatoire</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">Formation</span>
+            <span class="field-desc">Nom de la formation (liste filtrée selon niveau + rythme)</span>
+            <span class="field-req req-obl">Obligatoire</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">Campus souhaité</span>
+            <span class="field-desc">Parmi les 10 campus ESG disponibles</span>
+            <span class="field-req req-obl">Obligatoire</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Étape 2 -->
+  <section id="etape2">
+    <div class="step-card">
+      <div class="step-card-header">
+        <span class="step-badge">Étape 2</span>
+        <h4>Création de compte</h4>
+      </div>
+      <div class="step-card-body">
+        <p>Saisie des coordonnées du prospect. L'authentification se fait uniquement par code SMS (OTP) — aucun mot de passe. Le compte n'est créé qu'après validation de l'OTP à l'étape 3.</p>
+        <h4>Champs</h4>
+        <div class="field-list">
+          <div class="field-row">
+            <span class="field-name">Prénom</span>
+            <span class="field-desc">Texte libre, non vide</span>
+            <span class="field-req req-obl">Obligatoire</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">Nom</span>
+            <span class="field-desc">Texte libre, non vide</span>
+            <span class="field-req req-obl">Obligatoire</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">Adresse e-mail</span>
+            <span class="field-desc">Format valide (ex. nom@domaine.fr)</span>
+            <span class="field-req req-obl">Obligatoire</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">Numéro de téléphone</span>
+            <span class="field-desc">Format international accepté — utilisé pour l'OTP à l'étape 3</span>
+            <span class="field-req req-obl">Obligatoire</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">CGU</span>
+            <span class="field-desc">Case à cocher avec lien vers les CGV</span>
+            <span class="field-req req-obl">Obligatoire</span>
+          </div>
+        </div>
+        <h4>Règles</h4>
+        <ul>
+          <li>Le bouton "Créer mon compte" est inactif tant que tous les champs ne sont pas valides et la case CGU non cochée. Erreur inline sur chaque champ non valide.</li>
+          <li>Si le numéro de téléphone correspond à un compte existant → erreur inline : <em>"Un compte existe déjà avec ce numéro. [Se connecter →]"</em> — le lien lance le flux OTP sur ce numéro.</li>
+          <li>Numéros étrangers acceptés (format international).</li>
+          <li>Le compte n'est pas créé à la soumission du formulaire — il le sera uniquement après validation de l'OTP (étape 3).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Étape 3 -->
+  <section id="etape3">
+    <div class="step-card">
+      <div class="step-card-header">
+        <span class="step-badge">Étape 3</span>
+        <h4>Validation du compte (OTP SMS)</h4>
+      </div>
+      <div class="step-card-body">
+        <p>Vérification de l'identité par code OTP envoyé par SMS sur le numéro renseigné à l'étape 2. Le compte est créé uniquement après validation réussie du code.</p>
+        <h4>Affichage de l'écran OTP</h4>
+        <ul>
+          <li>Titre : <em>"Entrez le code reçu par SMS"</em></li>
+          <li>Numéro masqué (ex. <code>+33 6 •••• •• 78</code>)</li>
+          <li>Champ de saisie du code + bouton de validation</li>
+          <li>Lien "Renvoyer un code"</li>
+        </ul>
+        <h4>Règles OTP</h4>
+        <ul>
+          <li>Le code est valide <strong>1 minute</strong>. Passé ce délai → <em>"Code expiré, renvoyez un nouveau code"</em>.</li>
+          <li><strong>Code invalide</strong> — message d'erreur, champ vidé. L'utilisateur peut réessayer immédiatement sans attendre. Limite : <strong>3 tentatives</strong> au total. À la 3e tentative échouée → blocage (voir "Limite atteinte" ci-dessous).</li>
+          <li><strong>Renvoyer un code</strong> — nouveau SMS envoyé, nouveau délai d'1 minute. Maximum 3 renvois.</li>
+          <li><strong>Limite atteinte</strong> (3 codes invalides ou 3 renvois épuisés) → message <em>"Recommencez plus tard"</em> + bouton <strong>"Contactez-nous"</strong> → popin avec formulaire de contact (champ texte + adresse email).</li>
+          <li>Validation réussie → compte créé, candidat authentifié → passage au Récapitulatif.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Étape 4 -->
+  <section id="etape4">
+    <div class="step-card">
+      <div class="step-card-header">
+        <span class="step-badge">Étape 4</span>
+        <h4>Récapitulatif</h4>
+      </div>
+      <div class="step-card-body">
+        <p>Écran de synthèse présentant les informations de la formation choisie et le montant des frais de candidature avant de commencer le remplissage du dossier.</p>
+        <h4>Contenu affiché</h4>
+        <ul>
+          <li>Nom de la formation, niveau, rythme, campus</li>
+          <li>Montant des frais de candidature (TTC)</li>
+          <li>Liste des étapes restantes à compléter</li>
+          <li>Mention que les frais sont non remboursables</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Étape 5 -->
+  <section id="etape5">
+    <div class="step-card">
+      <div class="step-card-header">
+        <span class="step-badge">Étape 5</span>
+        <h4>Informations personnelles</h4>
+      </div>
+      <div class="step-card-body">
+        <p>Remplissage des informations personnelles du candidat. Ces données enrichissent le compte candidat et sont modifiables depuis l'espace "Mon compte candidat".</p>
+        <h4>Champs</h4>
+        <div class="field-list">
+          <div class="field-row">
+            <span class="field-name">Adresse postale</span>
+            <span class="field-desc">Rue, code postal, ville</span>
+            <span class="field-req req-obl">Obligatoire</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">Date de naissance</span>
+            <span class="field-desc">Format JJ/MM/AAAA</span>
+            <span class="field-req req-obl">Obligatoire</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">Nationalité</span>
+            <span class="field-desc">Liste déroulante</span>
+            <span class="field-req req-obl">Obligatoire</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Étape 6 -->
+  <section id="etape6">
+    <div class="step-card">
+      <div class="step-card-header">
+        <span class="step-badge">Étape 6</span>
+        <h4>Dernier diplôme & documents</h4>
+      </div>
+      <div class="step-card-body">
+        <p>Renseignement du parcours académique et téléversement des pièces justificatives. Cette étape est divisée en deux sous-sections.</p>
+
+        <h4>Sous-section A — Dernier diplôme obtenu</h4>
+        <div class="field-list">
+          <div class="field-row">
+            <span class="field-name">Intitulé du diplôme</span>
+            <span class="field-desc">Ex. : BTS Communication, Licence Économie</span>
+            <span class="field-req req-obl">Obligatoire</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">Établissement</span>
+            <span class="field-desc">Texte libre</span>
+            <span class="field-req req-obl">Obligatoire</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">Année d'obtention</span>
+            <span class="field-desc">Année sur 4 chiffres</span>
+            <span class="field-req req-obl">Obligatoire</span>
+          </div>
+        </div>
+
+        <h4>Sous-section B — Documents obligatoires</h4>
+        <div class="field-list">
+          <div class="field-row">
+            <span class="field-name">Relevé de notes</span>
+            <span class="field-desc">Dernière année — PDF ou image (JPG/PNG)</span>
+            <span class="field-req req-obl">Obligatoire</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">Pièce d'identité</span>
+            <span class="field-desc">CNI ou Passeport — recto/verso</span>
+            <span class="field-req req-obl">Obligatoire</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">CV</span>
+            <span class="field-desc">PDF — max 5 Mo</span>
+            <span class="field-req req-obl">Obligatoire</span>
+          </div>
+        </div>
+
+        <h4>Règles</h4>
+        <ul>
+          <li>Formats acceptés : PDF, JPG, PNG.</li>
+          <li>Taille maximale par fichier : 5 Mo.</li>
+          <li>Un document manquant place la candidature en statut <strong>Candidature incomplète</strong>.</li>
+          <li>Le candidat peut revenir compléter ses documents depuis son compte candidat.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Étape 7 -->
+  <section id="etape7">
+    <div class="step-card">
+      <div class="step-card-header">
+        <span class="step-badge">Étape 7</span>
+        <h4>Paiement & Confirmation</h4>
+      </div>
+      <div class="step-card-body">
+        <p>Règlement des frais de candidature. Le paiement finalise l'envoi du dossier. L'outil de paiement n'est pas encore défini.</p>
+        <h4>Comportements</h4>
+        <ul>
+          <li>Affichage du montant exact des frais de candidature (TTC) avant le paiement.</li>
+          <li>Mention explicite que les frais sont non remboursables.</li>
+          <li>Paiement échoué → message d'erreur + possibilité de réessayer sans perdre le dossier.</li>
+          <li>Paiement validé → écran de confirmation avec numéro de référence de candidature.</li>
+          <li>Un e-mail de confirmation est envoyé au candidat.</li>
+          <li>La candidature passe au statut <strong>Dossier en cours de vérification</strong>.</li>
+          <li>Un bouton "Accéder à mon espace candidat" redirige vers le compte candidat.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ESPACE CANDIDAT ══ -->
+  <section id="dashboard">
+    <div class="section-header">
+      <div class="section-num">🏠</div>
+      <h2>Espace candidat — Vue d'ensemble</h2>
+    </div>
+    <p>Accessible après confirmation de la candidature, ou via connexion directe. Le tableau de bord regroupe en une seule page toutes les informations du candidat.</p>
+    <h3>Composition de la page</h3>
+    <table>
+      <thead><tr><th>Zone</th><th>Contenu</th><th>Action disponible</th></tr></thead>
+      <tbody>
+        <tr><td>Bandeau d'accueil</td><td>Prénom du candidat, message de bienvenue</td><td>—</td></tr>
+        <tr><td>Bannière entretien</td><td>Affiché si un entretien est planifié — date, heure, format, formation concernée</td><td>Lien de connexion visio (si applicable)</td></tr>
+        <tr><td>Mes candidatures</td><td>Liste des candidatures avec statut et progression</td><td>Voir le dossier, Compléter, Préparer l'entretien</td></tr>
+        <tr><td>Informations personnelles</td><td>Nom, e-mail, téléphone, adresse</td><td>Modifier (formulaire inline)</td></tr>
+        <tr><td>Parcours académique</td><td>Diplômes renseignés + documents associés</td><td>Ajouter un diplôme (v2)</td></tr>
+        <tr><td>Bouton nouvelle candidature</td><td>CTA en haut à droite</td><td>Relance le parcours étape 1</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Mes candidatures -->
+  <section id="candidatures">
+    <div class="section-header">
+      <div class="section-num">📁</div>
+      <h2>Mes candidatures</h2>
+    </div>
+    <p>Section principale du tableau de bord. Affiche l'ensemble des candidatures du compte, filtrables par onglets.</p>
+    <h3>Filtres (onglets)</h3>
+    <ul>
+      <li><strong>Toutes</strong> — affiche toutes les candidatures du compte</li>
+      <li><strong>En cours</strong> — candidatures actives (non finalisées)</li>
+      <li><strong>Finalisées</strong> — candidatures closes (admis ou non admis)</li>
+    </ul>
+    <h3>Carte candidature</h3>
+    <p>Chaque candidature est représentée par une carte contenant :</p>
+    <ul>
+      <li>Logo ESG + nom de la formation</li>
+      <li>Niveau, rythme, campus</li>
+      <li>Statut avec code couleur</li>
+      <li>Barre de progression</li>
+      <li>Bouton d'action contextuel selon le statut</li>
+    </ul>
+    <h3>Boutons d'action par statut</h3>
+    <table>
+      <thead><tr><th>Statut</th><th>Bouton affiché</th></tr></thead>
+      <tbody>
+        <tr><td><span class="status s-started">● Candidature démarrée</span></td><td>Continuer le dossier</td></tr>
+        <tr><td><span class="status s-incomplete">● Candidature incomplète</span></td><td>Compléter le dossier</td></tr>
+        <tr><td><span class="status s-review">● En cours de vérification</span></td><td>Voir le dossier</td></tr>
+        <tr><td><span class="status s-interview">● Entretien planifié</span></td><td>Préparer l'entretien</td></tr>
+        <tr><td><span class="status s-admitted">● Admis</span></td><td>Démarrer l'inscription (v2)</td></tr>
+        <tr><td><span class="status s-rejected">● Non admis</span></td><td>Voir les formations alternatives</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Mon compte -->
+  <section id="compte">
+    <div class="section-header">
+      <div class="section-num">👤</div>
+      <h2>Mon compte — Informations personnelles</h2>
+    </div>
+    <p>Section dans la colonne latérale du tableau de bord. Regroupe les données d'identité du candidat.</p>
+    <h3>Champs affichés</h3>
+    <table>
+      <thead><tr><th>Champ</th><th>Modifiable</th></tr></thead>
+      <tbody>
+        <tr><td>Nom complet (prénom + nom)</td><td>Oui</td></tr>
+        <tr><td>Adresse e-mail</td><td>Oui</td></tr>
+        <tr><td>Numéro de téléphone</td><td>Oui</td></tr>
+        <tr><td>Adresse postale</td><td>Oui</td></tr>
+      </tbody>
+    </table>
+    <h3>Modification</h3>
+    <ul>
+      <li>Le bouton "Modifier" ouvre un formulaire inline (sans redirection).</li>
+      <li>Boutons "Annuler" et "Enregistrer" dans le formulaire.</li>
+      <li>Un toast de confirmation s'affiche après enregistrement.</li>
+      <li>La modification de l'e-mail doit déclencher une re-validation (OTP) — à spécifier en v2.</li>
+    </ul>
+  </section>
+
+  <!-- Parcours académique -->
+  <section id="parcours-acad">
+    <div class="section-header">
+      <div class="section-num">🎓</div>
+      <h2>Mon parcours académique</h2>
+    </div>
+    <p>Section listant l'ensemble des diplômes renseignés par le candidat, avec les documents associés.</p>
+    <h3>Affichage par diplôme</h3>
+    <ul>
+      <li>Intitulé du diplôme</li>
+      <li>Établissement + année d'obtention</li>
+      <li>Badge indiquant le nombre de documents associés</li>
+    </ul>
+    <h3>Règles</h3>
+    <ul>
+      <li>La liste est pré-remplie avec les diplômes saisis lors de l'étape 6 du parcours.</li>
+      <li>L'ajout d'un nouveau diplôme est prévu en v2.</li>
+    </ul>
+  </section>
+
+  <!-- ══ RÈGLES MÉTIER ══ -->
+  <section id="statuts">
+    <div class="section-header">
+      <div class="section-num">🔄</div>
+      <h2>Statuts & cycle de vie d'une candidature</h2>
+    </div>
+    <table>
+      <thead><tr><th>Statut</th><th>Déclencheur</th><th>Responsable</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="status s-started">● Candidature démarrée</span></td>
+          <td>Compte créé et validé, parcours en cours</td>
+          <td>Système</td>
+        </tr>
+        <tr>
+          <td><span class="status s-incomplete">● Candidature incomplète</span></td>
+          <td>Documents manquants ou paiement non validé</td>
+          <td>Système</td>
+        </tr>
+        <tr>
+          <td><span class="status s-review">● En cours de vérification</span></td>
+          <td>Candidature complète + paiement validé — en attente de vérification call center</td>
+          <td>Système</td>
+        </tr>
+        <tr>
+          <td><span class="status s-interview">● Entretien planifié</span></td>
+          <td>Dossier validé par le call center + créneau sélectionné par le candidat</td>
+          <td>Call center ESG</td>
+        </tr>
+        <tr>
+          <td><span class="status s-admitted">● Admis</span></td>
+          <td>Entretien passé, réponse positive de l'équipe admissions</td>
+          <td>Équipe admissions</td>
+        </tr>
+        <tr>
+          <td><span class="status s-rejected">● Non admis / Réorienté</span></td>
+          <td>Entretien passé, réponse négative — proposition d'une formation alternative</td>
+          <td>Équipe admissions</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Workflow call center -->
+  <section id="workflow">
+    <div class="section-header">
+      <div class="section-num">📞</div>
+      <h2>Workflow de validation — Call center</h2>
+    </div>
+    <p>Après soumission d'une candidature complète, le call center ESG prend en charge la vérification du dossier.</p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-line-col"><div class="flow-dot">1</div><div class="flow-connector"></div></div>
+        <div class="flow-content">
+          <div class="flow-title">Soumission du dossier</div>
+          <div class="flow-desc">Le candidat finalise le paiement. La candidature passe en statut "En cours de vérification".</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-line-col"><div class="flow-dot">2</div><div class="flow-connector"></div></div>
+        <div class="flow-content">
+          <div class="flow-title">Vérification par le call center ESG</div>
+          <div class="flow-desc">L'agent vérifie la complétude et la validité des pièces. Trois issues possibles :</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-left:48px; margin-bottom:16px;">
+      <div class="rule-box">
+        <div class="rule-title">✅ Dossier complet et valide</div>
+        <p>Le prospect passe en statut "candidat". L'agent l'appelle pour planifier un rendez-vous d'admission. Le candidat sélectionne un créneau via l'app.</p>
+      </div>
+      <div class="rule-box">
+        <div class="rule-title">⚠️ Dossier incomplet</div>
+        <p>L'agent rappelle le candidat et lui demande de compléter son dossier depuis son espace candidat. La candidature repasse en statut "Candidature incomplète".</p>
+      </div>
+      <div class="rule-box">
+        <div class="rule-title">❌ Dossier invalide</div>
+        <p>L'agent réoriente le prospect vers une formation pour laquelle il est éligible. Une alternative lui est proposée par téléphone et via l'app.</p>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-line-col"><div class="flow-dot">3</div><div class="flow-connector"></div></div>
+        <div class="flow-content">
+          <div class="flow-title">Sélection du créneau d'entretien</div>
+          <div class="flow-desc">Le candidat choisit un créneau disponible pour son rendez-vous d'admission depuis l'espace candidat. La candidature passe en "Entretien planifié".</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-line-col"><div class="flow-dot">4</div><div class="flow-connector"></div></div>
+        <div class="flow-content">
+          <div class="flow-title">Entretien d'admission</div>
+          <div class="flow-desc">Conduit par l'équipe admissions de l'école. Peut se tenir en présentiel ou en visioconférence.</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-line-col"><div class="flow-dot">5</div></div>
+        <div class="flow-content">
+          <div class="flow-title">Résultat de l'entretien</div>
+          <div class="flow-desc">Transmis par e-mail ET via notification dans l'app. Si positif → statut "Admis" + démarrage du parcours d'inscription (hors scope v1). Si négatif → statut "Non admis" + proposition de réorientation.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navigation -->
+  <section id="navigation">
+    <div class="section-header">
+      <div class="section-num">🧭</div>
+      <h2>Navigation</h2>
+    </div>
+    <h3>Barre de navigation</h3>
+    <table>
+      <thead><tr><th>Élément</th><th>Visible sur</th><th>Comportement</th></tr></thead>
+      <tbody>
+        <tr><td>Logo ESG (cliquable)</td><td>Toutes les vues</td><td>Retour à l'accueil</td></tr>
+        <tr><td>Lien "← Accueil"</td><td>Étapes 1 à 7 uniquement</td><td>Retour à la page d'accueil (confirmation si données saisies)</td></tr>
+        <tr><td>Avatar + Prénom</td><td>Après connexion / confirmation</td><td>Accès au tableau de bord candidat</td></tr>
+        <tr><td>Bouton "Candidater"</td><td>Page d'accueil (non connecté)</td><td>Lance le parcours étape 1</td></tr>
+      </tbody>
+    </table>
+    <h3>Toggle Mobile / Desktop</h3>
+    <p>Une barre flottante en bas de page permet de basculer entre la vue desktop (plein écran) et la vue mobile (cadre iPhone 393×852px avec encoche simulée). Les deux modes partagent le même DOM — la navigation et les interactions fonctionnent identiquement dans les deux modes.</p>
+    <h3>Stepper de progression</h3>
+    <p>Visible sur toutes les étapes du parcours de candidature. Affiche l'étape en cours (orange), les étapes validées (vert avec coche) et les étapes à venir (grisées). Le stepper est informatif — la navigation arrière passe par le bouton "Retour" dans le formulaire.</p>
+  </section>
+
+  <!-- Hors scope -->
+  <section id="hors-scope">
+    <div class="section-header">
+      <div class="section-num">🚫</div>
+      <h2>Hors scope — Version 1</h2>
+    </div>
+    <p>Les éléments suivants sont identifiés mais ne font pas partie de la v1 :</p>
+    <div class="oos-box">
+      <ul>
+        <li><strong>Parcours d'inscription</strong> — démarré après admission, traité en v2</li>
+        <li><strong>Ajout de diplôme</strong> depuis l'espace candidat (section parcours académique)</li>
+        <li><strong>Re-validation e-mail</strong> après modification depuis le compte candidat</li>
+        <li><strong>Interface de prise de rendez-vous</strong> (sélection de créneau) — logique à définir</li>
+        <li><strong>Notifications push</strong> — résultat d'entretien mentionné mais non spécifié</li>
+        <li><strong>Outil de paiement</strong> — non défini à ce stade</li>
+        <li><strong>Stack technique</strong> — non définie à ce stade</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Highlight active sidebar link on scroll
+  const links = document.querySelectorAll('.sidebar-link[href^="#"]');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const match = document.querySelector(`.sidebar-link[href="#${e.target.id}"]`);
+        if (match) match.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('section[id], div[id="intro"]').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESG — Candidature</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #2d1748;
+      --gold: #e8631c;
+      --gold-light: #fbd5bc;
+      --bg: #f5f6f8;
+      --white: #ffffff;
+      --border: #dde0e7;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --info: #2563eb;
+      --accent-gold: #c9a020;
+      --radius: 8px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--navy);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 2px;
+    }
+    .logo span { color: var(--accent-gold); }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-back {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.65);
+      cursor: pointer;
+      text-decoration: none;
+      border-left: 1px solid rgba(255,255,255,0.2);
+      padding-left: 20px;
+      transition: color .15s;
+      display: none;
+    }
+    .nav-back:hover { color: white; }
+    .nav-specs {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 5px 12px;
+      border-radius: 6px;
+      transition: all .15s;
+      white-space: nowrap;
+    }
+    .nav-specs:hover { color: white; border-color: rgba(255,255,255,0.5); }
+    nav .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    nav a.btn-candidater {
+      background: var(--gold);
+      color: var(--white);
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    nav .nav-user {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    nav .nav-user .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    /* ── VIEWS ── */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #4a2070 100%);
+      color: white;
+      padding: 80px 32px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 42px; font-weight: 800; margin-bottom: 16px; text-transform: uppercase; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { font-size: 18px; color: rgba(255,255,255,0.75); max-width: 520px; margin: 0 auto 32px; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--white);
+      padding: 14px 36px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      border: none;
+      cursor: pointer;
+      transition: opacity .15s;
+    }
+    .btn-primary:hover { opacity: .88; }
+
+    /* ── CANDIDATURE FLOW ── */
+    .flow-container {
+      max-width: 640px;
+      margin: 48px auto;
+      padding: 0 16px;
+    }
+
+    /* Stepper */
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 36px;
+      gap: 0;
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+    .step-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      z-index: 1;
+    }
+    .step.done .step-circle { background: var(--success); border-color: var(--success); color: white; }
+    .step.active .step-circle { background: var(--gold); border-color: var(--gold); color: white; }
+    .step-label { font-size: 11px; color: var(--muted); text-align: center; max-width: 80px; }
+    .step.active .step-label { color: var(--gold); font-weight: 600; }
+    .step-line {
+      flex: 1;
+      height: 2px;
+      background: var(--border);
+      min-width: 48px;
+      margin-bottom: 22px;
+    }
+    .step-line.done { background: var(--success); }
+
+    /* Card */
+    .card {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 36px;
+    }
+    .card h2 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .card .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+
+    /* Form */
+    .form-group { margin-bottom: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    label { font-size: 13px; font-weight: 600; color: var(--text); display: block; margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 14px;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+      transition: border-color .15s;
+    }
+    input:focus, select:focus { border-color: var(--navy); }
+    .form-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: var(--navy);
+      margin: 24px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .btn-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+      padding: 10px 24px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-next {
+      background: var(--gold);
+      color: white;
+      border: none;
+      padding: 11px 28px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      cursor: pointer;
+    }
+    .btn-next:hover { opacity: .88; }
+
+    /* Upload */
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 13px;
+      transition: border-color .15s;
+    }
+    .upload-zone:hover { border-color: var(--navy); }
+    .upload-zone .icon { font-size: 24px; margin-bottom: 6px; }
+    .file-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e8f0fe;
+      color: var(--info);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-top: 8px;
+    }
+
+    /* Payment */
+    .price-box {
+      background: #f8f9ff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .price-box .label { font-size: 13px; color: var(--muted); }
+    .price-box .amount { font-size: 32px; font-weight: 800; color: var(--navy); margin: 4px 0; }
+    .price-box .amount span { font-size: 16px; font-weight: 400; }
+    .card-input-group {
+      background: #f8f9ff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-input-group .card-icon { font-size: 20px; }
+
+    /* Success */
+    .success-box {
+      text-align: center;
+      padding: 20px 0;
+    }
+    .success-icon {
+      width: 72px;
+      height: 72px;
+      background: #dcfce7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 20px;
+    }
+    .success-box h2 { font-size: 24px; margin-bottom: 10px; }
+    .success-box p { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+    .ref-badge {
+      background: #f0f4ff;
+      border: 1px solid #c7d7fe;
+      color: var(--navy);
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    /* ── DASHBOARD ── */
+    .dashboard-layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 36px 16px;
+    }
+    .dash-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .dash-header h1 { font-size: 26px; font-weight: 800; }
+    .dash-header h1 span { color: var(--gold); }
+    .dash-header p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--white);
+      padding: 4px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      width: fit-content;
+    }
+    .tab {
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+    .tab.active {
+      background: var(--navy);
+      color: white;
+    }
+
+    /* Applications list */
+    .app-card {
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      padding: 20px 24px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .app-logo {
+      width: 52px;
+      height: 52px;
+      background: var(--navy);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .app-info { flex: 1; min-width: 0; }
+    .app-name { font-weight: 700; font-size: 15px; margin-bottom: 3px; }
+    .app-meta { font-size: 13px; color: var(--muted); }
+    .app-meta span { margin-right: 12px; }
+    .app-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge.en-cours { background: #fef3c7; color: #92400e; }
+    .badge.a-envoyer { background: #fee2e2; color: var(--danger); }
+    .badge.entretien { background: #e0e7ff; color: #3730a3; }
+    .badge.admis { background: #dcfce7; color: #14532d; }
+    .badge.inscrit { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+    .btn-small {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: white;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .btn-small:hover { border-color: var(--navy); color: var(--navy); }
+    .btn-small.primary { background: var(--navy); color: white; border-color: var(--navy); }
+
+    /* Progress bar */
+    .progress-track { height: 4px; background: var(--border); border-radius: 4px; margin-top: 8px; width: 100%; }
+    .progress-fill { height: 4px; border-radius: 4px; background: var(--gold); }
+    .tab.active { background: var(--navy); color: white; }
+
+    /* Sidebar cards */
+    .side-card {
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .side-card-header {
+      background: var(--navy);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-left: 4px solid var(--gold);
+    }
+    .side-card-header h3 { color: white; font-size: 14px; font-weight: 700; }
+    .side-card-header button {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .side-card-body { padding: 18px 20px; }
+
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 14px;
+    }
+    .info-row:last-child { margin-bottom: 0; }
+    .info-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
+    .info-value { font-size: 14px; color: var(--text); font-weight: 500; }
+
+    /* Edit form overlay */
+    .edit-panel {
+      display: none;
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .edit-panel.open { display: block; }
+    .edit-panel-header {
+      background: var(--navy);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .edit-panel-header h3 { color: white; font-size: 14px; font-weight: 700; }
+    .edit-panel-body { padding: 20px; }
+
+    /* Diplomas */
+    .diploma-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .diploma-item:last-child { border-bottom: none; }
+    .diploma-icon {
+      width: 38px; height: 38px;
+      background: #f0f4ff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .diploma-info { flex: 1; }
+    .diploma-name { font-size: 14px; font-weight: 600; }
+    .diploma-year { font-size: 12px; color: var(--muted); }
+    .doc-chip {
+      font-size: 11px;
+      background: #e8f0fe;
+      color: var(--info);
+      padding: 3px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    /* Interview banner */
+    .interview-banner {
+      background: linear-gradient(135deg, #4a2070, var(--navy));
+      color: white;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .interview-banner .icon { font-size: 28px; }
+    .interview-banner h4 { font-weight: 700; margin-bottom: 3px; }
+    .interview-banner p { font-size: 13px; color: rgba(255,255,255,0.8); }
+    .interview-banner .date { font-size: 13px; font-weight: 700; color: var(--gold); margin-top: 4px; }
+
+    /* Notification dot */
+    .notif-dot {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      background: var(--navy);
+      color: white;
+      padding: 14px 22px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 999;
+      animation: slideIn .25s ease;
+    }
+    @keyframes slideIn { from { transform: translateY(20px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+
+    @media (max-width: 768px) {
+      .dash-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 28px; }
+    }
+
+    /* ── FORM VALIDATION ── */
+    .field-error { font-size: 12px; color: var(--danger); margin-top: 4px; min-height: 16px; display: block; }
+    .input-error { border-color: var(--danger) !important; }
+    .btn-next:disabled { opacity: 0.4; cursor: not-allowed; }
+    .req { color: var(--danger); font-weight: 400; margin-left: 2px; }
+    .checkbox-label {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 14px; font-weight: 400; cursor: pointer; line-height: 1.5;
+    }
+    .checkbox-label input[type="checkbox"] {
+      width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px;
+      accent-color: var(--navy); cursor: pointer;
+    }
+    .checkbox-label a { color: var(--gold); text-decoration: underline; }
+
+    /* ── OTP SCREEN ── */
+    .otp-phone-num { font-size: 16px; font-weight: 600; color: var(--navy); margin-bottom: 28px; letter-spacing: 1px; }
+    .otp-input-wrap { display: flex; justify-content: center; margin-bottom: 4px; }
+    #otp-code {
+      width: 200px; font-size: 30px; font-weight: 700;
+      letter-spacing: 12px; text-align: center;
+      padding: 14px 8px; border: 2px solid var(--border);
+      border-radius: var(--radius); background: #f9f9fb;
+    }
+    #otp-code:focus { border-color: var(--navy); background: white; }
+    #otp-code.input-error { border-color: var(--danger); }
+    .otp-countdown { font-size: 13px; color: var(--warning); text-align: center; margin: 8px 0; min-height: 18px; font-weight: 600; }
+    .otp-actions { display: flex; justify-content: center; margin-top: 16px; }
+    .btn-link { background: none; border: none; color: var(--gold); font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: underline; padding: 0; }
+    .btn-link:hover { opacity: 0.8; }
+    .otp-limit-box { background: #fff7ed; border: 1px solid #fed7aa; border-radius: var(--radius); padding: 20px; text-align: center; margin-top: 8px; }
+    .otp-limit-box p { color: #92400e; font-size: 14px; margin-bottom: 16px; line-height: 1.6; }
+    .otp-demo-hint { margin-top: 20px; padding-top: 14px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--muted); line-height: 1.8; }
+
+    /* ── CONTACT MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.55); z-index: 600;
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-card { background: white; border-radius: 14px; padding: 32px; width: 100%; max-width: 440px; box-shadow: 0 12px 48px rgba(0,0,0,0.22); }
+    .modal-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .modal-card > p { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+
+    /* ── DEVICE TOGGLE ── */
+    #device-bar {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      background: var(--navy);
+      border-radius: 30px;
+      padding: 6px 8px;
+      display: flex;
+      gap: 4px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .device-btn {
+      padding: 7px 18px;
+      border-radius: 22px;
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.55);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all .2s;
+    }
+    .device-btn.active {
+      background: var(--gold);
+      color: white;
+    }
+    .device-btn:hover:not(.active) { color: white; }
+
+    /* ── MOBILE FRAME ── */
+    body.mobile-mode {
+      background: #1a1a2e;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 28px 0 100px;
+      min-height: 100vh;
+    }
+
+    /* Le cadre téléphone : appliqué directement sur #app-wrapper */
+    body.mobile-mode #app-wrapper {
+      width: 393px;
+      flex-shrink: 0;
+      border-radius: 44px;
+      box-shadow: 0 0 0 10px #111, 0 30px 80px rgba(0,0,0,0.6);
+      overflow: hidden;
+      position: relative;
+      max-height: 852px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+    body.mobile-mode #app-wrapper::-webkit-scrollbar { display: none; }
+
+    /* Notch */
+    body.mobile-mode #app-wrapper::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 120px; height: 30px;
+      background: #111;
+      border-radius: 0 0 20px 20px;
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    /* Décalage contenu sous la notch */
+    body.mobile-mode nav { padding-top: 30px; position: relative; }
+
+    /* Responsive overrides en mobile */
+    body.mobile-mode .flow-container { padding: 0 12px; margin: 24px auto; }
+    body.mobile-mode .card { padding: 24px 18px; }
+    body.mobile-mode .dash-grid { grid-template-columns: 1fr; }
+    body.mobile-mode .form-row { grid-template-columns: 1fr; }
+    body.mobile-mode .hero h1 { font-size: 26px; }
+    body.mobile-mode .hero { padding: 48px 20px; }
+    body.mobile-mode .dashboard-layout { padding: 20px 12px 60px; }
+    body.mobile-mode .tabs { width: 100%; }
+    body.mobile-mode .tab { flex: 1; text-align: center; font-size: 12px; padding: 8px 6px; }
+    body.mobile-mode .app-card { flex-direction: column; align-items: flex-start; gap: 10px; }
+    body.mobile-mode .app-right { flex-direction: row; align-items: center; }
+    body.mobile-mode .interview-banner { flex-direction: column; gap: 8px; }
+  </style>
+</head>
+<body>
+
+<!-- ── DEVICE TOGGLE BAR ── -->
+<div id="device-bar">
+  <button class="device-btn active" id="btn-desktop" onclick="setDevice('desktop')">
+    🖥 Desktop
+  </button>
+  <button class="device-btn" id="btn-mobile" onclick="setDevice('mobile')">
+    📱 Mobile
+  </button>
+</div>
+
+<div id="app-wrapper">
+<nav id="main-nav">
+  <div class="nav-left">
+    <div class="logo" onclick="goTo('home')" style="cursor:pointer"><span style="color:var(--accent-gold);font-size:11px;vertical-align:super;margin-right:2px">50</span>ESG</div>
+    <a class="nav-back" id="nav-back" onclick="goTo('home')">← Accueil</a>
+  </div>
+  <div class="nav-right">
+    <a class="nav-specs" href="home.html">← Projet</a>
+    <div class="nav-user" id="nav-user" onclick="goTo('dashboard')">
+      <div class="avatar" id="avatar-initials">ML</div>
+      <span id="nav-username">Marie L.</span>
+    </div>
+    <a class="btn-candidater" id="nav-btn" onclick="goTo('step1')">Candidater</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     VIEW 0 — HOME
+══════════════════════════════════════════════ -->
+<div class="view active" id="view-home">
+  <div class="hero">
+    <h1>Rejoignez l'<span>ESG</span></h1>
+    <p>Déposez votre candidature en ligne en quelques minutes et intégrez l'une de nos formations.</p>
+    <button class="btn-primary" onclick="goTo('step1')">Candidatez en ligne</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     VIEW — STEP 1 : Création de compte
+══════════════════════════════════════════════ -->
+<div class="view" id="view-step1">
+  <div class="flow-container">
+    <div class="stepper">
+      <div class="step active">
+        <div class="step-circle">1</div>
+        <div class="step-label">Création de compte</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-circle">2</div>
+        <div class="step-label">Informations</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <div class="step-label">Paiement</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-circle">✓</div>
+        <div class="step-label">Confirmation</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Créez votre compte</h2>
+      <p class="subtitle">Vous aurez accès à votre espace candidat après inscription.</p>
+
+      <div class="form-section-title">Vos coordonnées</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prénom <span class="req">*</span></label>
+          <input type="text" id="f-prenom" placeholder="Marie" value="Marie"
+            oninput="checkFormValidity()" onblur="validateField('prenom')" />
+          <span class="field-error" id="err-prenom"></span>
+        </div>
+        <div class="form-group">
+          <label>Nom <span class="req">*</span></label>
+          <input type="text" id="f-nom" placeholder="Leblanc" value="Leblanc"
+            oninput="checkFormValidity()" onblur="validateField('nom')" />
+          <span class="field-error" id="err-nom"></span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Adresse e-mail <span class="req">*</span></label>
+        <input type="email" id="f-email" placeholder="marie.leblanc@email.com" value="marie.leblanc@email.com"
+          oninput="checkFormValidity()" onblur="validateField('email')" />
+        <span class="field-error" id="err-email"></span>
+      </div>
+      <div class="form-group">
+        <label>Téléphone <span class="req">*</span></label>
+        <input type="tel" id="f-tel" placeholder="+33 6 12 34 56 78" value="+33 6 12 34 56 78"
+          oninput="checkFormValidity()" onblur="validateField('tel')" />
+        <span class="field-error" id="err-tel"></span>
+      </div>
+
+      <div class="form-section-title">Formation souhaitée</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Niveau <span class="req">*</span></label>
+          <select id="f-niveau" onchange="checkFormValidity()">
+            <option value="">— Choisir —</option>
+            <option value="bac3">Bac+3 (Bachelor)</option>
+            <option value="bac4">Bac+4</option>
+            <option value="bac5" selected>Bac+5 (Master)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Rythme <span class="req">*</span></label>
+          <select id="f-rythme" onchange="checkFormValidity()">
+            <option value="">— Choisir —</option>
+            <option value="initial">Initial</option>
+            <option value="alternance" selected>Alternance</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Formation <span class="req">*</span></label>
+        <select id="f-formation" onchange="checkFormValidity()">
+          <option value="">— Choisir une formation —</option>
+          <option value="mse">Management &amp; Stratégie d'Entreprise</option>
+          <option value="mde" selected>Marketing Digital &amp; E-commerce</option>
+          <option value="fin">Finance d'Entreprise</option>
+          <option value="rh">Ressources Humaines</option>
+        </select>
+        <span class="field-error" id="err-formation"></span>
+      </div>
+
+      <div class="form-group" style="margin-top:20px">
+        <label class="checkbox-label">
+          <input type="checkbox" id="f-cgu" onchange="checkFormValidity()" />
+          <span>J'accepte les <a href="#" onclick="return false">Conditions Générales de Vente</a> de l'ESG</span>
+        </label>
+        <span class="field-error" id="err-cgu"></span>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-next" id="btn-creer" disabled onclick="submitStep1()">Créer mon compte &rarr;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     VIEW — OTP : Validation SMS
+══════════════════════════════════════════════ -->
+<div class="view" id="view-otp">
+  <div class="flow-container">
+    <div class="stepper">
+      <div class="step active">
+        <div class="step-circle">1</div>
+        <div class="step-label">Création de compte</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-circle">2</div>
+        <div class="step-label">Informations</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <div class="step-label">Paiement</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-circle">✓</div>
+        <div class="step-label">Confirmation</div>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center">
+      <h2>Vérification par SMS</h2>
+      <p class="subtitle">Un code à 6 chiffres vous a été envoyé au</p>
+      <div class="otp-phone-num" id="otp-phone-display">+33 6 •••••• 78</div>
+
+      <div id="otp-main">
+        <div class="otp-input-wrap">
+          <input type="text" id="otp-code" maxlength="6" placeholder="——————"
+            inputmode="numeric" autocomplete="one-time-code" oninput="onOtpInput()" />
+        </div>
+        <span class="field-error" id="otp-error" style="display:block;text-align:center;margin:6px 0"></span>
+        <div class="otp-countdown" id="otp-countdown"></div>
+
+        <div class="btn-row" style="justify-content:center;margin-top:20px">
+          <button class="btn-next" id="btn-otp-validate" disabled onclick="validateOtp()">Valider le code &rarr;</button>
+        </div>
+
+        <div class="otp-actions">
+          <button class="btn-link" id="btn-resend" onclick="resendOtp()">Renvoyer un code</button>
+        </div>
+      </div>
+
+      <div id="otp-blocked" style="display:none">
+        <div class="otp-limit-box">
+          <p>Nombre maximum de tentatives atteint.<br>Recommencez plus tard ou contactez notre équipe.</p>
+          <button class="btn-next" onclick="openContactModal()">Contactez-nous</button>
+        </div>
+      </div>
+
+      <div class="otp-demo-hint">
+        Prototype — code valide : <strong>123456</strong><br>
+        Numéro existant (test AC1.e) : <strong>+33 7 77 77 77 77</strong>
+      </div>
+
+      <div style="margin-top:14px">
+        <button class="btn-link" onclick="goTo('step1')" style="font-size:12px;color:var(--muted);text-decoration:none">← Modifier mes informations</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     VIEW — STEP 2 : Informations personnelles
+══════════════════════════════════════════════ -->
+<div class="view" id="view-step2">
+  <div class="flow-container">
+    <div class="stepper">
+      <div class="step done" id="s1b">
+        <div class="step-circle">✓</div>
+        <div class="step-label">Création de compte</div>
+      </div>
+      <div class="step-line done"></div>
+      <div class="step active">
+        <div class="step-circle">2</div>
+        <div class="step-label">Informations</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <div class="step-label">Paiement</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-circle">4</div>
+        <div class="step-label">Confirmation</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Vos informations</h2>
+      <p class="subtitle">Ces informations seront utilisées pour traiter votre candidature.</p>
+
+      <div class="form-section-title">Adresse postale</div>
+      <div class="form-group">
+        <label>Adresse</label>
+        <input type="text" value="12 rue des Lilas" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Code postal</label>
+          <input type="text" value="75011" />
+        </div>
+        <div class="form-group">
+          <label>Ville</label>
+          <input type="text" value="Paris" />
+        </div>
+      </div>
+
+      <div class="form-section-title">Parcours académique</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Dernier diplôme obtenu</label>
+          <select>
+            <option>Bac général</option>
+            <option selected>BTS / DUT / BUT</option>
+            <option>Licence</option>
+            <option>Bachelor</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Année d'obtention</label>
+          <input type="text" value="2023" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Établissement</label>
+        <input type="text" value="IUT Paris Rives de Seine" />
+      </div>
+
+      <div class="form-section-title">Documents obligatoires</div>
+      <div class="form-group">
+        <label>Relevé de notes (dernière année)</label>
+        <div class="upload-zone">
+          <div class="icon">📄</div>
+          <div>Glissez votre fichier ou <strong>parcourez</strong></div>
+          <div class="file-badge">📎 releve_notes_2023.pdf</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Pièce d'identité</label>
+        <div class="upload-zone">
+          <div class="icon">🪪</div>
+          <div>Glissez votre fichier ou <strong>parcourez</strong></div>
+          <div class="file-badge">📎 cni_leblanc.pdf</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>CV</label>
+        <div class="upload-zone">
+          <div class="icon">📋</div>
+          <div>Glissez votre fichier ou <strong>parcourez</strong></div>
+          <div class="file-badge">📎 cv_marie_leblanc.pdf</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="nextStep(1)">Retour</button>
+        <button class="btn-next" onclick="nextStep(3)">Continuer &rarr;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     VIEW — STEP 3 : Paiement
+══════════════════════════════════════════════ -->
+<div class="view" id="view-step3">
+  <div class="flow-container">
+    <div class="stepper">
+      <div class="step done">
+        <div class="step-circle">✓</div>
+        <div class="step-label">Création de compte</div>
+      </div>
+      <div class="step-line done"></div>
+      <div class="step done">
+        <div class="step-circle">✓</div>
+        <div class="step-label">Informations</div>
+      </div>
+      <div class="step-line done"></div>
+      <div class="step active">
+        <div class="step-circle">3</div>
+        <div class="step-label">Paiement</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-circle">4</div>
+        <div class="step-label">Confirmation</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Frais de candidature</h2>
+      <p class="subtitle">Le règlement des frais finalise l'envoi de votre dossier.</p>
+
+      <div class="price-box">
+        <div class="label">Frais de candidature — Marketing Digital & E-commerce</div>
+        <div class="amount">60 <span>€ TTC</span></div>
+        <div style="font-size:12px;color:var(--muted);">Paiement unique, non remboursable</div>
+      </div>
+
+      <div class="form-section-title">Coordonnées bancaires</div>
+      <div class="card-input-group">
+        <span class="card-icon">💳</span> •••• •••• •••• 4242
+      </div>
+      <div class="form-row">
+        <div class="card-input-group" style="margin-bottom:0">Expiration : 09/27</div>
+        <div class="card-input-group" style="margin-bottom:0">CVC : •••</div>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin-top:10px;">🔒 Paiement sécurisé SSL — Vos données ne sont jamais stockées</p>
+
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="nextStep(2)">Retour</button>
+        <button class="btn-next" onclick="nextStep(4)">Payer 60 € &rarr;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     VIEW — STEP 4 : Confirmation
+══════════════════════════════════════════════ -->
+<div class="view" id="view-step4">
+  <div class="flow-container">
+    <div class="stepper">
+      <div class="step done"><div class="step-circle">✓</div><div class="step-label">Création de compte</div></div>
+      <div class="step-line done"></div>
+      <div class="step done"><div class="step-circle">✓</div><div class="step-label">Informations</div></div>
+      <div class="step-line done"></div>
+      <div class="step done"><div class="step-circle">✓</div><div class="step-label">Paiement</div></div>
+      <div class="step-line done"></div>
+      <div class="step active"><div class="step-circle">✓</div><div class="step-label">Confirmation</div></div>
+    </div>
+
+    <div class="card">
+      <div class="success-box">
+        <div class="success-icon">✅</div>
+        <h2>Candidature envoyée !</h2>
+        <p>Votre dossier pour <strong>Marketing Digital & E-commerce (Bac+5)</strong> a bien été reçu. Notre équipe l'examinera dans les 5 jours ouvrés.</p>
+        <div class="ref-badge">Réf. candidature : ESG-2026-04871</div>
+        <div>
+          <button class="btn-next" onclick="goToDashboard()">Accéder à mon espace candidat &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     VIEW — DASHBOARD
+══════════════════════════════════════════════ -->
+<div class="view" id="view-dashboard">
+  <div class="dashboard-layout">
+
+    <div class="dash-header">
+      <div>
+        <h1>Bonjour, <span>Marie</span> 👋</h1>
+        <p>Bienvenue dans votre espace candidat ESG</p>
+      </div>
+      <button class="btn-primary" onclick="goTo('step1')" style="font-size:14px;padding:10px 22px;">+ Nouvelle candidature</button>
+    </div>
+
+    <!-- Interview banner -->
+    <div class="interview-banner">
+      <div class="icon">🎓</div>
+      <div>
+        <h4>Entretien d'admission planifié</h4>
+        <p>Management & Stratégie d'Entreprise — Campus Paris La Défense</p>
+        <div class="date">Mercredi 18 juin 2026 à 14h00 — En visioconférence</div>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <!-- LEFT : candidatures -->
+      <div>
+        <div class="tabs">
+          <button class="tab active" onclick="switchTab(this,'all')">Toutes (3)</button>
+          <button class="tab" onclick="switchTab(this,'active')">En cours (2)</button>
+          <button class="tab" onclick="switchTab(this,'done')">Finalisées (1)</button>
+        </div>
+
+        <!-- Candidature 1 -->
+        <div class="app-card" data-status="active">
+          <div class="app-logo">ESG</div>
+          <div class="app-info">
+            <div class="app-name">Marketing Digital &amp; E-commerce</div>
+            <div class="app-meta">
+              <span>🎓 Bac+5 Master</span>
+              <span>🔄 Alternance</span>
+              <span>📍 Paris Montparnasse</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:65%"></div></div>
+          </div>
+          <div class="app-right">
+            <span class="badge en-cours">● En cours</span>
+            <button class="btn-small">Voir le dossier</button>
+          </div>
+        </div>
+
+        <!-- Candidature 2 -->
+        <div class="app-card" data-status="active">
+          <div class="app-logo">ESG</div>
+          <div class="app-info">
+            <div class="app-name">Management &amp; Stratégie d'Entreprise</div>
+            <div class="app-meta">
+              <span>🎓 Bac+5 Master</span>
+              <span>🕐 Initial</span>
+              <span>📍 Paris La Défense</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:85%;background:#3730a3"></div></div>
+          </div>
+          <div class="app-right">
+            <span class="badge entretien">● Entretien planifié</span>
+            <button class="btn-small primary">Préparer l'entretien</button>
+          </div>
+        </div>
+
+        <!-- Candidature 3 -->
+        <div class="app-card" data-status="active">
+          <div class="app-logo">ESG</div>
+          <div class="app-info">
+            <div class="app-name">Finance d'Entreprise</div>
+            <div class="app-meta">
+              <span>🎓 Bac+5 Master</span>
+              <span>🔄 Alternance</span>
+              <span>📍 Lyon</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:30%;background:var(--danger)"></div></div>
+          </div>
+          <div class="app-right">
+            <span class="badge a-envoyer">● Docs manquants</span>
+            <button class="btn-small" style="border-color:var(--danger);color:var(--danger)">Compléter</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT : compte -->
+      <div>
+
+        <!-- Infos perso -->
+        <div class="side-card">
+          <div class="side-card-header">
+            <h3>Mes informations personnelles</h3>
+            <button onclick="toggleEdit()">Modifier</button>
+          </div>
+          <div class="side-card-body" id="info-display">
+            <div class="info-row">
+              <div class="info-label">Nom complet</div>
+              <div class="info-value">Marie Leblanc</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">E-mail</div>
+              <div class="info-value">marie.leblanc@email.com</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">Téléphone</div>
+              <div class="info-value">+33 6 12 34 56 78</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">Adresse</div>
+              <div class="info-value">12 rue des Lilas, 75011 Paris</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit panel -->
+        <div class="edit-panel" id="edit-panel">
+          <div class="edit-panel-header">
+            <h3>Modifier mes informations</h3>
+            <button onclick="toggleEdit()" style="background:transparent;border:none;color:white;cursor:pointer;font-size:18px;">×</button>
+          </div>
+          <div class="edit-panel-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Prénom</label>
+                <input type="text" value="Marie" />
+              </div>
+              <div class="form-group">
+                <label>Nom</label>
+                <input type="text" value="Leblanc" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>E-mail</label>
+              <input type="email" value="marie.leblanc@email.com" />
+            </div>
+            <div class="form-group">
+              <label>Téléphone</label>
+              <input type="tel" value="+33 6 12 34 56 78" />
+            </div>
+            <div class="form-group">
+              <label>Adresse</label>
+              <input type="text" value="12 rue des Lilas" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Code postal</label>
+                <input type="text" value="75011" />
+              </div>
+              <div class="form-group">
+                <label>Ville</label>
+                <input type="text" value="Paris" />
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn-secondary" onclick="toggleEdit()">Annuler</button>
+              <button class="btn-next" onclick="saveEdit()">Enregistrer</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Parcours académique -->
+        <div class="side-card">
+          <div class="side-card-header">
+            <h3>Mon parcours académique</h3>
+            <button onclick="showToast('Ajout de diplôme — fonctionnalité à venir')">+ Ajouter</button>
+          </div>
+          <div class="side-card-body">
+            <div class="diploma-item">
+              <div class="diploma-icon">🎓</div>
+              <div class="diploma-info">
+                <div class="diploma-name">BTS Communication</div>
+                <div class="diploma-year">IUT Paris Rives de Seine · 2023</div>
+              </div>
+              <span class="doc-chip">3 docs</span>
+            </div>
+            <div class="diploma-item">
+              <div class="diploma-icon">📜</div>
+              <div class="diploma-info">
+                <div class="diploma-name">Baccalauréat ES</div>
+                <div class="diploma-year">Lycée Henri IV · 2021</div>
+              </div>
+              <span class="doc-chip">1 doc</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CONTACT MODAL ── -->
+<div class="modal-overlay" id="contact-modal" onclick="if(event.target===this)closeContactModal()">
+  <div class="modal-card">
+    <h3>Nous contacter</h3>
+    <p>Décrivez votre problème et nous vous répondrons dans les plus brefs délais.</p>
+    <div class="form-group">
+      <label>Votre message</label>
+      <textarea id="contact-msg" rows="3" placeholder="Décrivez votre problème…" style="resize:vertical"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Votre adresse e-mail</label>
+      <input type="email" id="contact-email" placeholder="nom@exemple.fr" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeContactModal()">Annuler</button>
+      <button class="btn-next" onclick="submitContactForm()">Envoyer</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+</div><!-- end #app-wrapper -->
+
+<script>
+  // ─── PURE VALIDATION FUNCTIONS ─────────────────────────────
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  }
+
+  function isValidPhone(phone) {
+    const c = phone.replace(/[\s\-\.\(\)\/]/g, '');
+    // Format local français : 0X + 8 chiffres = 10 chiffres
+    if (/^0[1-9]\d{8}$/.test(c)) return true;
+    // Format international : + suivi de 7 à 14 chiffres
+    if (/^\+\d{7,14}$/.test(c)) return true;
+    return false;
+  }
+
+  function isNonEmpty(value) {
+    return typeof value === 'string' && value.trim().length > 0;
+  }
+
+  function isFormationSelected(niveau, rythme, formation) {
+    return isNonEmpty(niveau) && isNonEmpty(rythme) && isNonEmpty(formation);
+  }
+
+  const REGISTERED_PHONES = ['+33777777777', '0777777777'];
+
+  function normalizePhone(phone) {
+    return phone.replace(/[\s\-\.\(\)]/g, '');
+  }
+
+  function isPhoneAlreadyRegistered(phone) {
+    return REGISTERED_PHONES.includes(normalizePhone(phone));
+  }
+
+  function maskPhone(phone) {
+    const c = normalizePhone(phone);
+    if (c.length < 6) return c;
+    const start = c.slice(0, 6);
+    const end = c.slice(-2);
+    const dots = '•'.repeat(Math.max(c.length - 8, 2));
+    return start + ' ' + dots + ' ' + end;
+  }
+
+  // ─── NAVIGATION ────────────────────────────────────────────
+  const views = ['home', 'step1', 'otp', 'step2', 'step3', 'step4', 'dashboard'];
+
+  function goTo(view) {
+    if (view !== 'otp') clearInterval(otpState.timerInterval);
+    views.forEach(v => {
+      const el = document.getElementById('view-' + v);
+      if (el) el.classList.remove('active');
+    });
+    const target = document.getElementById('view-' + view);
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo(0, 0);
+      document.getElementById('app-wrapper').scrollTop = 0;
+    }
+    const inFlow = ['step1', 'otp', 'step2', 'step3', 'step4'].includes(view);
+    document.getElementById('nav-back').style.display = inFlow ? 'block' : 'none';
+  }
+
+  function nextStep(step) { goTo('step' + step); }
+
+  function goToDashboard() {
+    document.getElementById('nav-btn').style.display = 'none';
+    document.getElementById('nav-user').style.display = 'flex';
+    goTo('dashboard');
+  }
+
+  // ─── STEP 1 FORM VALIDATION ────────────────────────────────
+  function showFieldError(field, msg) {
+    const errEl = document.getElementById('err-' + field);
+    const inputEl = document.getElementById('f-' + field);
+    if (errEl) errEl.textContent = msg;
+    if (inputEl) inputEl.classList.add('input-error');
+  }
+
+  function clearFieldError(field) {
+    const errEl = document.getElementById('err-' + field);
+    const inputEl = document.getElementById('f-' + field);
+    if (errEl) errEl.textContent = '';
+    if (inputEl) inputEl.classList.remove('input-error');
+  }
+
+  function validateField(field) {
+    const el = document.getElementById('f-' + field);
+    if (!el) return true;
+    const val = el.type === 'checkbox' ? el.checked : el.value;
+    switch (field) {
+      case 'prenom':
+      case 'nom':
+        if (!isNonEmpty(val)) { showFieldError(field, 'Ce champ est obligatoire.'); return false; }
+        clearFieldError(field); return true;
+      case 'email':
+        if (!isNonEmpty(val)) { showFieldError('email', "L'adresse e-mail est obligatoire."); return false; }
+        if (!isValidEmail(val)) { showFieldError('email', 'Format invalide (ex. nom@domaine.fr).'); return false; }
+        clearFieldError('email'); return true;
+      case 'tel':
+        if (!isNonEmpty(val)) { showFieldError('tel', 'Le numéro est obligatoire.'); return false; }
+        if (!isValidPhone(val)) { showFieldError('tel', 'Numéro invalide (format international accepté).'); return false; }
+        clearFieldError('tel'); return true;
+      case 'cgu':
+        if (!val) { showFieldError('cgu', 'Vous devez accepter les CGV pour continuer.'); return false; }
+        clearFieldError('cgu'); return true;
+      default: return true;
+    }
+  }
+
+  function checkFormValidity() {
+    const prenom   = document.getElementById('f-prenom') ? document.getElementById('f-prenom').value : '';
+    const nom      = document.getElementById('f-nom') ? document.getElementById('f-nom').value : '';
+    const email    = document.getElementById('f-email') ? document.getElementById('f-email').value : '';
+    const tel      = document.getElementById('f-tel') ? document.getElementById('f-tel').value : '';
+    const niveau   = document.getElementById('f-niveau') ? document.getElementById('f-niveau').value : '';
+    const rythme   = document.getElementById('f-rythme') ? document.getElementById('f-rythme').value : '';
+    const formation= document.getElementById('f-formation') ? document.getElementById('f-formation').value : '';
+    const cgu      = document.getElementById('f-cgu') ? document.getElementById('f-cgu').checked : false;
+
+    const valid = isNonEmpty(prenom) && isNonEmpty(nom) &&
+      isNonEmpty(email) && isValidEmail(email) &&
+      isNonEmpty(tel) && isValidPhone(tel) &&
+      isFormationSelected(niveau, rythme, formation) &&
+      cgu;
+
+    const btn = document.getElementById('btn-creer');
+    if (btn) btn.disabled = !valid;
+  }
+
+  function submitStep1() {
+    const fieldsValid = ['prenom', 'nom', 'email', 'tel', 'cgu'].every(f => validateField(f));
+    const formationValid = isFormationSelected(
+      document.getElementById('f-niveau').value,
+      document.getElementById('f-rythme').value,
+      document.getElementById('f-formation').value
+    );
+    if (!formationValid) showFieldError('formation', 'Veuillez sélectionner une formation.');
+    else clearFieldError('formation');
+    if (!fieldsValid || !formationValid) return;
+
+    const tel = document.getElementById('f-tel').value;
+
+    // AC1.e — numéro déjà existant
+    if (isPhoneAlreadyRegistered(tel)) {
+      const errEl = document.getElementById('err-tel');
+      errEl.innerHTML = 'Un compte existe déjà avec ce numéro. <a href="#" onclick="loginExisting(event)" style="color:var(--navy);font-weight:700;text-decoration:underline">Se connecter →</a>';
+      document.getElementById('f-tel').classList.add('input-error');
+      return;
+    }
+
+    // Lancer le flux OTP
+    document.getElementById('otp-phone-display').textContent = maskPhone(tel);
+    otpState = { attempts: 0, resends: 0, blocked: false, timerInterval: null };
+    document.getElementById('otp-main').style.display = 'block';
+    document.getElementById('otp-blocked').style.display = 'none';
+    document.getElementById('otp-code').disabled = false;
+    document.getElementById('otp-code').value = '';
+    document.getElementById('otp-code').classList.remove('input-error');
+    document.getElementById('otp-error').textContent = '';
+    document.getElementById('otp-countdown').textContent = '';
+    document.getElementById('btn-otp-validate').disabled = true;
+    goTo('otp');
+    startOtpTimer();
+  }
+
+  function loginExisting(event) {
+    event.preventDefault();
+    const tel = document.getElementById('f-tel').value;
+    document.getElementById('otp-phone-display').textContent = maskPhone(tel);
+    otpState = { attempts: 0, resends: 0, blocked: false, timerInterval: null };
+    document.getElementById('otp-main').style.display = 'block';
+    document.getElementById('otp-blocked').style.display = 'none';
+    document.getElementById('otp-code').disabled = false;
+    document.getElementById('otp-code').value = '';
+    document.getElementById('otp-code').classList.remove('input-error');
+    document.getElementById('otp-error').textContent = '';
+    document.getElementById('otp-countdown').textContent = '';
+    document.getElementById('btn-otp-validate').disabled = true;
+    goTo('otp');
+    startOtpTimer();
+  }
+
+  document.addEventListener('DOMContentLoaded', checkFormValidity);
+
+  // ─── OTP ───────────────────────────────────────────────────
+  const OTP_VALID_CODE = '123456';
+  const OTP_DURATION_SEC = 60;
+  let otpState = { attempts: 0, resends: 0, blocked: false, timerInterval: null };
+
+  function startOtpTimer() {
+    clearInterval(otpState.timerInterval);
+
+    const codeInput   = document.getElementById('otp-code');
+    const btn         = document.getElementById('btn-otp-validate');
+    const countdownEl = document.getElementById('otp-countdown');
+
+    codeInput.disabled = false;
+    codeInput.classList.remove('input-error');
+    countdownEl.textContent = '';
+    btn.disabled = true;
+
+    let remaining = OTP_DURATION_SEC;
+
+    otpState.timerInterval = setInterval(function() {
+      remaining--;
+      if (remaining <= 0) {
+        clearInterval(otpState.timerInterval);
+        countdownEl.textContent = 'Code expiré — renvoyez un nouveau code.';
+        codeInput.disabled = true;
+        btn.disabled = true;
+      }
+    }, 1000);
+  }
+
+  function onOtpInput() {
+    var code = document.getElementById('otp-code').value;
+    var expired = document.getElementById('otp-countdown').textContent.indexOf('expiré') !== -1;
+    document.getElementById('btn-otp-validate').disabled = code.length !== 6 || expired;
+  }
+
+  function validateOtp() {
+    var code      = document.getElementById('otp-code').value.trim();
+    var errEl     = document.getElementById('otp-error');
+    var codeInput = document.getElementById('otp-code');
+    var btn       = document.getElementById('btn-otp-validate');
+
+    if (code === OTP_VALID_CODE) {
+      clearInterval(otpState.timerInterval);
+      goTo('step2');
+      return;
+    }
+
+    otpState.attempts++;
+    codeInput.value = '';
+    codeInput.classList.add('input-error');
+    btn.disabled = true;
+
+    if (otpState.attempts >= 3) {
+      clearInterval(otpState.timerInterval);
+      reachOtpLimit();
+      return;
+    }
+
+    var remaining = 3 - otpState.attempts;
+    errEl.textContent = 'Code incorrect. Il vous reste ' + remaining + ' tentative' + (remaining > 1 ? 's' : '') + '.';
+    // Pas de countdown — l'utilisateur peut réessayer immédiatement
+  }
+
+  function resendOtp() {
+    otpState.resends++;
+    if (otpState.resends >= 3) {
+      clearInterval(otpState.timerInterval);
+      reachOtpLimit();
+      return;
+    }
+    var remaining = 3 - otpState.resends;
+    showToast('Code renvoyé. Il vous reste ' + remaining + ' renvoi' + (remaining > 1 ? 's' : '') + '.');
+    document.getElementById('otp-error').textContent = '';
+    startOtpTimer();
+  }
+
+  function reachOtpLimit() {
+    otpState.blocked = true;
+    document.getElementById('otp-main').style.display = 'none';
+    document.getElementById('otp-blocked').style.display = 'block';
+    document.getElementById('otp-countdown').textContent = '';
+    document.getElementById('otp-error').textContent = '';
+  }
+
+  // ─── CONTACT MODAL ─────────────────────────────────────────
+  function openContactModal() {
+    document.getElementById('contact-modal').classList.add('open');
+  }
+
+  function closeContactModal() {
+    document.getElementById('contact-modal').classList.remove('open');
+  }
+
+  function submitContactForm() {
+    closeContactModal();
+    showToast('✓ Votre message a bien été envoyé.');
+  }
+
+  // ─── DASHBOARD ─────────────────────────────────────────────
+  function switchTab(el, filter) {
+    document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+    el.classList.add('active');
+    document.querySelectorAll('.app-card').forEach(function(c) {
+      c.style.display = (filter === 'all' || c.dataset.status === filter) ? 'flex' : 'none';
+    });
+  }
+
+  function toggleEdit() {
+    document.getElementById('edit-panel').classList.toggle('open');
+  }
+
+  function saveEdit() {
+    toggleEdit();
+    showToast('✓ Informations mises à jour');
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(function() { t.style.display = 'none'; }, 3000);
+  }
+
+  // ─── DEVICE TOGGLE ─────────────────────────────────────────
+  function setDevice(mode) {
+    document.getElementById('btn-desktop').classList.toggle('active', mode === 'desktop');
+    document.getElementById('btn-mobile').classList.toggle('active', mode === 'mobile');
+    document.body.classList.toggle('mobile-mode', mode === 'mobile');
+    document.getElementById('app-wrapper').scrollTop = 0;
+  }
+</script>
+</body>
+</html>
